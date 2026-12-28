@@ -2,15 +2,15 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useScholarships } from "@/hooks/useScholarships";
-import { useEnhancedProfile, calculateEnhancedMatchScore } from "@/hooks/useEnhancedMatching";
-import { Search, Filter, DollarSign, Calendar, MapPin, Star, ExternalLink, Loader2 } from "lucide-react";
-import { format } from "date-fns";
+import { compareMatches } from "@/lib/scholarshipMatch";
+import { MatchBadge } from "@/components/MatchSummary";
+import { Search, DollarSign, Calendar, MapPin, ExternalLink, Loader2 } from "lucide-react";
+import { deadlineInfo } from "@/lib/scholarshipDeadline";
 import { useNavigate } from "react-router-dom";
 
 interface ScholarshipFinderProps {
@@ -26,44 +26,14 @@ export default function ScholarshipFinder({ open, onOpenChange }: ScholarshipFin
   const [sortBy, setSortBy] = useState("match");
 
   const { data: scholarships = [], isLoading } = useScholarships(searchQuery);
-  const { data: profile } = useEnhancedProfile();
-
-  const enrichedScholarships = scholarships.map((scholarship) => {
-    if (profile) {
-      const matchResult = calculateEnhancedMatchScore(profile, {
-        id: scholarship.id,
-        title: scholarship.title,
-        description: scholarship.description,
-        amount: scholarship.amount,
-        deadline: scholarship.deadline,
-        location: scholarship.location,
-        category: scholarship.category,
-        link: scholarship.link,
-        requirements: scholarship.requirements,
-        source_name: scholarship.source_name,
-        eligible_genders: scholarship.eligible_genders || null,
-        min_age: scholarship.min_age || null,
-        max_age: scholarship.max_age || null,
-        eligible_nationalities: scholarship.eligible_nationalities || null,
-        eligible_countries: scholarship.eligible_countries || null,
-        eligible_education_levels: scholarship.eligible_education_levels || null,
-        eligible_fields: scholarship.eligible_fields || null,
-        min_gpa: scholarship.min_gpa || null,
-        financial_need_required: scholarship.financial_need_required || null,
-      });
-      return { ...scholarship, calculatedMatchScore: matchResult.matchScore, isEligible: matchResult.isEligible };
-    }
-    return { ...scholarship, calculatedMatchScore: scholarship.matchScore || 0, isEligible: true };
-  });
-
-  const filteredScholarships = enrichedScholarships
+  const filteredScholarships = scholarships
     .filter((s) => {
       if (minAmount && s.amount && s.amount < parseInt(minAmount)) return false;
       if (category !== "all" && s.category !== category) return false;
       return true;
     })
     .sort((a, b) => {
-      if (sortBy === "match") return (b.calculatedMatchScore || 0) - (a.calculatedMatchScore || 0);
+      if (sortBy === "match") return compareMatches(a, b);
       if (sortBy === "amount") return (b.amount || 0) - (a.amount || 0);
       if (sortBy === "deadline") {
         if (!a.deadline) return 1;
@@ -134,7 +104,7 @@ export default function ScholarshipFinder({ open, onOpenChange }: ScholarshipFin
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="match">Best Match</SelectItem>
+                  <SelectItem value="match">Listed criteria</SelectItem>
                   <SelectItem value="amount">Highest Amount</SelectItem>
                   <SelectItem value="deadline">Deadline (Soonest)</SelectItem>
                 </SelectContent>
@@ -179,17 +149,7 @@ export default function ScholarshipFinder({ open, onOpenChange }: ScholarshipFin
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2 flex-wrap">
                           <h3 className="font-semibold">{scholarship.title}</h3>
-                          {scholarship.calculatedMatchScore !== undefined && (
-                            <Badge variant={scholarship.calculatedMatchScore >= 70 ? "default" : "secondary"}>
-                              <Star className="h-3 w-3 mr-1" />
-                              {scholarship.calculatedMatchScore}% Match
-                            </Badge>
-                          )}
-                          {!scholarship.isEligible && (
-                            <Badge variant="outline" className="text-orange-600 border-orange-300">
-                              May not be eligible
-                            </Badge>
-                          )}
+                          <MatchBadge match={scholarship.match} />
                         </div>
                         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                           {scholarship.description || "No description available"}
@@ -202,7 +162,7 @@ export default function ScholarshipFinder({ open, onOpenChange }: ScholarshipFin
                           {scholarship.deadline && (
                             <span className="flex items-center gap-1 text-muted-foreground">
                               <Calendar className="h-4 w-4" />
-                              {format(new Date(scholarship.deadline), "MMM d, yyyy")}
+                              {deadlineInfo(scholarship.deadline).date}
                             </span>
                           )}
                           {scholarship.location && (

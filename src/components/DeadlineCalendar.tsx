@@ -2,14 +2,14 @@ import { useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CalendarIcon } from "lucide-react";
-import { format, isAfter, isBefore, addDays, startOfDay } from "date-fns";
+import { deadlineInfo } from "@/lib/scholarshipDeadline";
 import { useTrackedScholarships } from "@/hooks/useDashboardData";
 import { useSavedScholarships } from "@/hooks/useScholarships";
 
 interface DeadlineItem {
   id: string;
   title: string;
-  deadline: Date;
+  deadline: string;
   type: 'saved' | 'applied';
   daysUntil: number;
 }
@@ -18,44 +18,19 @@ export const DeadlineCalendar = () => {
   const { data: trackedScholarships } = useTrackedScholarships();
   const { data: savedScholarships } = useSavedScholarships();
 
+  const today = new Date().toISOString().slice(0, 10);
   const upcomingDeadlines = useMemo(() => {
-    const today = startOfDay(new Date());
-    const items: DeadlineItem[] = [];
-
-    // Add tracked scholarships
-    trackedScholarships?.forEach(s => {
-      if (s.deadline) {
-        const deadlineDate = new Date(s.deadline);
-        if (isAfter(deadlineDate, today)) {
-          items.push({
-            id: s.id,
-            title: s.title,
-            deadline: deadlineDate,
-            type: 'applied',
-            daysUntil: Math.ceil((deadlineDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)),
-          });
-        }
+    const items = new Map<string, DeadlineItem>();
+    function add(id: string, title: string, deadline: string | null, type: DeadlineItem["type"]) {
+      const { days, date } = deadlineInfo(deadline, today);
+      if (days !== null && days >= 0) {
+        items.set(id, { id, title, deadline: date, daysUntil: days, type });
       }
-    });
-
-    // Add saved scholarships
-    savedScholarships?.forEach(s => {
-      if (s.deadline && !items.find(i => i.title === s.title)) {
-        const deadlineDate = new Date(s.deadline);
-        if (isAfter(deadlineDate, today)) {
-          items.push({
-            id: s.id,
-            title: s.title,
-            deadline: deadlineDate,
-            type: 'saved',
-            daysUntil: Math.ceil((deadlineDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)),
-          });
-        }
-      }
-    });
-
-    return items.sort((a, b) => a.deadline.getTime() - b.deadline.getTime()).slice(0, 5);
-  }, [trackedScholarships, savedScholarships]);
+    }
+    savedScholarships?.forEach(s => add(s.id, s.title, s.deadline, "saved"));
+    trackedScholarships?.forEach(s => add(s.scholarship_id, s.title, s.deadline, "applied"));
+    return [...items.values()].sort((a, b) => a.daysUntil - b.daysUntil).slice(0, 5);
+  }, [trackedScholarships, savedScholarships, today]);
 
   const getUrgencyColor = (daysUntil: number) => {
     if (daysUntil <= 3) return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400';
@@ -105,7 +80,7 @@ export const DeadlineCalendar = () => {
             <div className="flex-1 min-w-0 mr-3">
               <p className="font-medium text-sm truncate">{item.title}</p>
               <p className="text-xs text-muted-foreground">
-                {format(item.deadline, 'MMM d, yyyy')}
+                {item.deadline}
               </p>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">

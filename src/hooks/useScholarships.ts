@@ -1,174 +1,82 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { calculateMatchScore } from "./useDashboardData";
 import { useToast } from "@/hooks/use-toast";
+import { useProfile } from "./useProfile";
+import { checkRequirements, compareMatches, type Match } from "@/lib/scholarshipMatch";
+import type { Tables } from "@/integrations/supabase/types";
 
-export interface Scholarship {
-  id: string;
-  title: string;
-  description: string | null;
-  amount: number | null;
-  deadline: string | null;
-  location: string | null;
-  category: string | null;
-  link: string | null;
-  requirements: string | null;
-  source_name: string | null;
-  matchScore: number;
-  isSaved: boolean;
-  isApplied: boolean;
-  // Extended fields for matching
-  eligible_genders?: string[] | null;
-  min_age?: number | null;
-  max_age?: number | null;
-  eligible_nationalities?: string[] | null;
-  eligible_countries?: string[] | null;
-  min_gpa?: number | null;
-  eligible_education_levels?: string[] | null;
-  eligible_fields?: string[] | null;
-  financial_need_required?: boolean | null;
+type Listing = Tables<"scholarships">;
+export type Scholarship = Listing & { isSaved: boolean; isApplied: boolean; match: Match };
+
+// The list, saved tab and dashboard share a single user-scoped request pair.
+// Fetch the saved rows through their foreign key to include past deadlines.
+function useLibrary() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["scholarships", user?.id, "library"],
+    enabled: !!user,
+    queryFn: async () => {
+      if (!user) throw new Error("Not authenticated");
+      const [favorites, applications] = await Promise.all([
+        supabase.from("user_favorites").select("scholarships(*)").eq("user_id", user.id),
+        supabase.from("user_applications").select("scholarship_id").eq("user_id", user.id),
+      ]);
+      if (favorites.error) throw favorites.error;
+      if (applications.error) throw applications.error;
+      return {
+        saved: favorites.data.flatMap(row => row.scholarships ? [row.scholarships] : []),
+        tracked: applications.data.map(row => row.scholarship_id),
+      };
+    },
+  });
 }
 
-export const useScholarships = (searchQuery?: string) => {
+function useListings(savedOnly: boolean, searchQuery = "") {
   const { user } = useAuth();
-
-  return useQuery({
-    queryKey: ['scholarships', user?.id, searchQuery],
-    queryFn: async (): Promise<Scholarship[]> => {
-      // Get user profile for matching
-      let profile = null;
-      if (user) {
-        const { data } = await supabase
-          .from('profiles')
-          .select('field_of_study, location, education_level')
-          .eq('id', user.id)
-          .single();
-        profile = data;
-      }
-
-      // Get user's saved scholarships
-      let savedIds: string[] = [];
-      let appliedIds: string[] = [];
-      
-      if (user) {
-        const { data: favorites } = await supabase
-          .from('user_favorites')
-          .select('scholarship_id')
-          .eq('user_id', user.id);
-        savedIds = favorites?.map(f => f.scholarship_id) || [];
-
-        const { data: applications } = await supabase
-          .from('user_applications')
-          .select('scholarship_id')
-          .eq('user_id', user.id);
-        appliedIds = applications?.map(a => a.scholarship_id) || [];
-      }
-
-      // Build query - only show scholarships with future deadlines or no deadline
-      let query = supabase
-        .from('scholarships')
-        .select('*')
-        .order('deadline', { ascending: true });
-
-      // Filter out expired scholarships for public view
-      const today = new Date().toISOString().split('T')[0];
-      query = query.or(`deadline.is.null,deadline.gte.${today}`);
-
-      if (searchQuery) {
-        query = query.or(`title.ilike.%${searchQuery}%,description.ilike.%${searchQuery}%,category.ilike.%${searchQuery}%`);
-      }
-
-      const { data: scholarships, error } = await query;
-
+  const profile = useProfile();
+  const library = useLibrary();
+  const today = new Date().toISOString().slice(0, 10);
+  const term = searchQuery.replace(/[(),"%_*]/g, " ").trim().toLowerCase();
+  const catalog = useQuery({
+    queryKey: ["scholarships", user?.id, "catalog", today, term],
+    enabled: !!user && !savedOnly,
+    queryFn: async ({ signal }) => {
+      let query = supabase.from("scholarships").select("*")
+        .or(`deadline.is.null,deadline.gte.${today}`).order("deadline", { ascending: true });
+      if (term) query = query.or(`title.ilike.%${term}%,description.ilike.%${term}%,category.ilike.%${term}%`);
+      const { data, error } = await query.abortSignal(signal);
       if (error) throw error;
-
-      return (scholarships || []).map(s => ({
-        id: s.id,
-        title: s.title,
-        description: s.description,
-        amount: s.amount,
-        deadline: s.deadline,
-        location: s.location,
-        category: s.category,
-        link: s.link,
-        requirements: s.requirements,
-        source_name: s.source_name,
-        matchScore: calculateMatchScore(profile, s),
-        isSaved: savedIds.includes(s.id),
-        isApplied: appliedIds.includes(s.id),
-        eligible_genders: s.eligible_genders,
-        min_age: s.min_age,
-        max_age: s.max_age,
-        eligible_nationalities: s.eligible_nationalities,
-        eligible_countries: s.eligible_countries,
-        min_gpa: s.min_gpa,
-        eligible_education_levels: s.eligible_education_levels,
-        eligible_fields: s.eligible_fields,
-        financial_need_required: s.financial_need_required,
-      }));
-    }
-  });
-};
-
-export const useSavedScholarships = () => {
-  const { user } = useAuth();
-
-  return useQuery({
-    queryKey: ['saved-scholarships', user?.id],
-    queryFn: async (): Promise<Scholarship[]> => {
-      if (!user) return [];
-
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('field_of_study, location, education_level')
-        .eq('id', user.id)
-        .single();
-
-      const { data: favorites, error } = await supabase
-        .from('user_favorites')
-        .select(`
-          scholarship_id,
-          scholarships (*)
-        `)
-        .eq('user_id', user.id);
-
-      if (error) throw error;
-
-      return (favorites || []).map(f => {
-        const s = f.scholarships as unknown as {
-          id: string;
-          title: string;
-          description: string | null;
-          amount: number | null;
-          deadline: string | null;
-          location: string | null;
-          category: string | null;
-          link: string | null;
-          requirements: string | null;
-          source_name: string | null;
-        };
-
-        return {
-          id: s.id,
-          title: s.title,
-          description: s.description,
-          amount: s.amount,
-          deadline: s.deadline,
-          location: s.location,
-          category: s.category,
-          link: s.link,
-          requirements: s.requirements,
-          source_name: s.source_name,
-          matchScore: calculateMatchScore(profile, s),
-          isSaved: true,
-          isApplied: false
-        };
-      });
+      return data;
     },
-    enabled: !!user
   });
-};
+
+  const saved = library.data?.saved ?? [];
+  const savedIds = new Set(saved.map(s => s.id));
+  const tracked = new Set(library.data?.tracked);
+  const rows = savedOnly ? saved.filter(s => !term ||
+    [s.title, s.description, s.category].some(value => value?.toLowerCase().includes(term))) : catalog.data;
+  const data: Scholarship[] | undefined = library.data && rows?.map(s => ({
+    ...s,
+    isSaved: savedIds.has(s.id),
+    isApplied: tracked.has(s.id),
+    match: checkRequirements(profile.data, s, today),
+  }));
+  return {
+    data,
+    isLoading: library.isLoading || profile.isLoading || (!savedOnly && catalog.isLoading),
+    isError: library.isError || (!savedOnly && catalog.isError),
+    refetch: () => Promise.all([library.refetch(), savedOnly ? undefined : catalog.refetch()]),
+  };
+}
+
+export const useScholarships = (searchQuery?: string) => useListings(false, searchQuery);
+export const useSavedScholarships = (searchQuery?: string) => useListings(true, searchQuery);
+
+export function suggestions(listings: Scholarship[]) {
+  return listings.filter(s => !s.isSaved && !s.isApplied && s.match.status !== "conflict")
+    .sort(compareMatches).slice(0, 5);
+}
 
 export const useToggleSaveScholarship = () => {
   const { user } = useAuth();
@@ -200,9 +108,7 @@ export const useToggleSaveScholarship = () => {
     },
     onSuccess: (_, { isSaved }) => {
       queryClient.invalidateQueries({ queryKey: ['scholarships'] });
-      queryClient.invalidateQueries({ queryKey: ['saved-scholarships'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
-      queryClient.invalidateQueries({ queryKey: ['ai-recommendations'] });
       
       toast({
         title: isSaved ? "Removed from saved" : "Saved!",
@@ -247,7 +153,7 @@ export const useAddApplication = () => {
         description: "Scholarship added to your application tracker"
       });
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast({
         title: "Error",
         description: error?.message || "Something went wrong. Please try again.",

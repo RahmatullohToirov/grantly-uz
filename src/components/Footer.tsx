@@ -18,8 +18,7 @@ const Footer = () => {
               />
             </div>
             <p className="text-background/80 leading-relaxed text-sm md:text-base">
-              Empowering students worldwide to discover and win scholarships through 
-              AI-powered matching and expert guidance.
+              Find scholarships, check requirements and keep your applications organized.
             </p>
             <div className="text-base md:text-lg font-semibold text-secondary">
               {t('heroTitle')}

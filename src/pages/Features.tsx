@@ -22,8 +22,8 @@ const Features = () => {
   const coreFeatures = [
     {
       icon: Search,
-      title: "AI-Powered Matching",
-      description: "Our smart algorithm finds scholarships and opportunities perfectly matched to your profile, interests, and goals.",
+      title: "Scholarship matching",
+      description: "Compare listed requirements with your profile and filter by the results.",
       badge: "Core Feature"
     },
     {
@@ -34,9 +34,9 @@ const Features = () => {
     },
     {
       icon: Target,
-      title: "Success Probability Score",
-      description: "Get realistic acceptance likelihood for each opportunity based on your profile and historical data.",
-      badge: "Pro Feature"
+      title: "Match explanations",
+      description: "Review individual criteria and missing information before you apply. The provider makes the final decision.",
+      badge: "Profile"
     },
     {
       icon: Users,

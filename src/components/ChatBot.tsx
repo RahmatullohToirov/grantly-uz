@@ -25,7 +25,7 @@ const ChatBot = () => {
 
   const predefinedResponses = {
     "hello": "Hello! I'm here to help you with your scholarship journey. What would you like to know?",
-    "scholarships": "I can help you find scholarships based on your profile. Our AI matches you with opportunities that fit your academic background, interests, and goals. Would you like to know more about specific types of scholarships?",
+    "scholarships": "I can help you find scholarships based on your profile. Open the Checks tab on a scholarship to see which criteria match and what to verify. Would you like to know more about specific types of scholarships?",
     "application": "For scholarship applications, I recommend: 1) Start early 2) Read requirements carefully 3) Tailor your essays 4) Get strong recommendation letters 5) Track deadlines. Need specific advice on any of these?",
     "pricing": "Grantly offers three plans: Basic (Free), Pro ($19/month), and Premium ($39/month). The Basic plan includes up to 10 matches per month, while paid plans offer unlimited matching and advanced features.",
     "help": "I can assist with: Finding scholarships, Application tips, Platform features, Pricing information, Success strategies. Just ask me anything!",

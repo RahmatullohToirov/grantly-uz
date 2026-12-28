@@ -3,14 +3,14 @@ import { Zap, Target, Route, GraduationCap, Shield, Clock } from "lucide-react";
 const features = [
   {
     icon: Zap,
-    title: "AI-Powered Matching",
-    description: "Advanced algorithms analyze your profile against millions of scholarships to find perfect matches.",
+    title: "Profile checks",
+    description: "Compare your education, field of study and GPA with the criteria on a scholarship listing.",
     gradient: "from-primary to-primary-light"
   },
   {
     icon: Target,
-    title: "Acceptance Likelihood Score",
-    description: "Know your chances before you apply with our proprietary scoring system based on historical data.",
+    title: "Match explanations",
+    description: "See the rule behind each comparison and identify missing information before applying.",
     gradient: "from-secondary to-secondary-light"
   },
   {
@@ -45,12 +45,11 @@ const FeaturesSection = () => {
       <div className="container mx-auto px-6">
         <div className="text-center space-y-4 mb-16 animate-fade-in">
           <h2 className="text-4xl lg:text-5xl font-bold">
-            Powerful Features for 
-            <span className="bg-gradient-primary bg-clip-text text-transparent"> Success</span>
+            Tools for your{" "}
+            <span className="bg-gradient-primary bg-clip-text text-transparent">applications</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Everything you need to discover, apply for, and win scholarships. 
-            Our platform combines cutting-edge AI with expert guidance.
+            Explore scholarships, compare requirements and keep track of deadlines.
           </p>
         </div>
 

@@ -29,7 +29,7 @@ const plans = [
     features: [
       "Complete profile optimization",
       "Unlimited scholarship matches",
-      "AI acceptance likelihood scores",
+      "Scholarship match explanations",
       "Personalized application roadmaps",
       "Priority email support",
       "Essay review tools",
@@ -73,7 +73,7 @@ const Pricing = () => {
               Choose Your Success Plan
             </h1>
             <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto mb-8 animate-slide-up">
-              Start free and upgrade as you grow. All plans include our core AI matching technology 
+              Start free and upgrade as you grow. All plans include our profile matching tools
               and are designed with students' budgets in mind.
             </p>
           </div>
@@ -96,13 +96,13 @@ const Pricing = () => {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
               {plans.map((plan, index) => (
                 <div
                   key={index}
-                  className={`relative bg-gradient-card rounded-2xl p-8 shadow-card border animate-slide-up ${
+                  className={`relative min-w-0 bg-gradient-card rounded-2xl p-5 sm:p-8 shadow-card border animate-slide-up ${
                     plan.popular 
-                      ? 'border-primary/50 ring-2 ring-primary/20 scale-105' 
+                      ? 'border-primary/50 ring-2 ring-primary/20 lg:scale-105'
                       : 'border-border/50 hover:border-primary/30'
                   } transition-all duration-300 hover:-translate-y-1`}
                   style={{ animationDelay: `${index * 0.1}s` }}
@@ -164,7 +164,7 @@ const Pricing = () => {
                     <Button 
                       variant={plan.popular ? "hero" : "outline"} 
                       size="lg" 
-                      className="w-full"
+                      className="w-full whitespace-normal px-3"
                     >
                       {plan.cta}
                     </Button>

@@ -9,8 +9,8 @@ const steps = [
   },
   {
     icon: Brain,
-    title: "Get AI-Matched Scholarships", 
-    description: "Our advanced AI analyzes thousands of opportunities and finds the perfect matches based on your unique profile.",
+    title: "Check the requirements",
+    description: "See which listed criteria match, where details are missing, and which rules to verify with the provider.",
     step: "02"
   },
   {

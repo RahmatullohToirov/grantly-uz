@@ -1,12 +1,12 @@
+import { MatchBadge } from "@/components/MatchSummary";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useScholarships } from "@/hooks/useScholarships";
-import { Check, X, Scale, Plus, Trash2, DollarSign, Calendar, MapPin, GraduationCap } from "lucide-react";
-import { format } from "date-fns";
+import { Check, Scale, Trash2, DollarSign, Calendar, MapPin, GraduationCap } from "lucide-react";
+import { deadlineInfo } from "@/lib/scholarshipDeadline";
 
 interface ScholarshipComparisonToolProps {
   open: boolean;
@@ -28,11 +28,6 @@ export default function ScholarshipComparisonTool({ open, onOpenChange }: Schola
   const formatAmount = (amount: number | null) => {
     if (!amount) return "Varies";
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
-  };
-
-  const formatDeadline = (deadline: string | null) => {
-    if (!deadline) return "Rolling";
-    return format(new Date(deadline), "MMM d, yyyy");
   };
 
   return (
@@ -120,11 +115,7 @@ export default function ScholarshipComparisonTool({ open, onOpenChange }: Schola
                       </Button>
                       <CardHeader className="pb-2">
                         <CardTitle className="text-sm line-clamp-2 pr-8">{scholarship.title}</CardTitle>
-                        {scholarship.matchScore && (
-                          <Badge variant={scholarship.matchScore >= 70 ? "default" : "secondary"}>
-                            {scholarship.matchScore}% Match
-                          </Badge>
-                        )}
+                        <MatchBadge match={scholarship.match} />
                       </CardHeader>
                       <CardContent className="space-y-4 text-sm">
                         <div className="flex items-center gap-2">
@@ -133,7 +124,7 @@ export default function ScholarshipComparisonTool({ open, onOpenChange }: Schola
                         </div>
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4 text-muted-foreground" />
-                          <span>{formatDeadline(scholarship.deadline)}</span>
+                          <span>{deadlineInfo(scholarship.deadline).date}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <MapPin className="h-4 w-4 text-muted-foreground" />

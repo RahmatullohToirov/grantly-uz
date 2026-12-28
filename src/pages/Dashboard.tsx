@@ -6,15 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useAuth } from "@/contexts/AuthContext";
 import ChatBot from "@/components/ChatBot";
 import { 
   useDashboardStats, 
-  useTrackedScholarships, 
-  useAIRecommendations 
+  useTrackedScholarships,
 } from "@/hooks/useDashboardData";
-import { useToggleSaveScholarship } from "@/hooks/useScholarships";
+import { MatchBadge } from "@/components/MatchSummary";
+import { useToggleSaveScholarship, useScholarships, suggestions } from "@/hooks/useScholarships";
 import { useProfileCompleteness } from "@/hooks/useProfileCompleteness";
 import { useProfile } from "@/hooks/useProfile";
 import { ProfileCompletionBanner } from "@/components/ProfileCompletionBanner";
@@ -36,14 +35,15 @@ import {
   Mail,
   X
 } from "lucide-react";
-import { format } from "date-fns";
+import { deadlineInfo } from "@/lib/scholarshipDeadline";
 
 const Dashboard = () => {
   const { user } = useAuth();
   const { data: profile } = useProfile();
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
   const { data: trackedScholarships, isLoading: trackedLoading } = useTrackedScholarships();
-  const { data: recommendations, isLoading: recommendationsLoading } = useAIRecommendations();
+  const { data: listings = [], isLoading: recommendationsLoading } = useScholarships();
+  const recommendations = suggestions(listings);
   const toggleSave = useToggleSaveScholarship();
   const completeness = useProfileCompleteness();
   const [sendingVerification, setSendingVerification] = useState(false);
@@ -70,8 +70,8 @@ const Dashboard = () => {
       });
       if (error) throw error;
       toast.success('Verification email sent! Check your inbox and spam folder.');
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to send verification email');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to send verification email');
     } finally {
       setSendingVerification(false);
     }
@@ -91,15 +91,6 @@ const Dashboard = () => {
     if (statusLower.includes('accept')) return <CheckCircleIcon className="h-4 w-4" />;
     if (statusLower.includes('reject')) return <XCircleIcon className="h-4 w-4" />;
     return <BookmarkIcon className="h-4 w-4" />;
-  };
-
-  const formatDeadline = (deadline: string | null) => {
-    if (!deadline) return 'No deadline';
-    try {
-      return format(new Date(deadline), 'MMM d, yyyy');
-    } catch {
-      return deadline;
-    }
   };
 
   const formatAmount = (amount: number | null) => {
@@ -292,16 +283,14 @@ const Dashboard = () => {
                             <h3 className="font-medium">{scholarship.title}</h3>
                             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                               <CalendarIcon className="h-3 w-3" />
-                              <span>Due: {formatDeadline(scholarship.deadline)}</span>
+                              <span>Due: {deadlineInfo(scholarship.deadline).date}</span>
                               <DollarSignIcon className="h-3 w-3 ml-2" />
                               <span>{formatAmount(scholarship.amount)}</span>
                             </div>
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <Badge variant="outline" className="text-xs">
-                            {scholarship.matchScore}% match
-                          </Badge>
+                          <Badge variant="outline" className="text-xs">{scholarship.status}</Badge>
                           <Link to="/scholarships">
                             <Button variant="outline" size="sm">
                               View
@@ -364,12 +353,12 @@ const Dashboard = () => {
           <div className="space-y-6">
             {/* Deadline Calendar */}
             <DeadlineCalendar />
-            {/* AI Recommendations */}
+            {/* Scholarships to explore */}
             <Card>
               <CardHeader>
-                <CardTitle>AI Recommendations</CardTitle>
+                <CardTitle>Scholarships to explore</CardTitle>
                 <CardDescription>
-                  Personalized opportunities for you
+                  Unsaved opportunities, ordered by listed criteria
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
@@ -387,7 +376,7 @@ const Dashboard = () => {
                         {rec.description || rec.location || 'Scholarship opportunity'}
                       </p>
                       <div className="flex justify-between items-center mt-2">
-                        <Badge variant="secondary" className="text-xs">{rec.matchScore}% match</Badge>
+                        <MatchBadge match={rec.match} />
                         <Button 
                           size="sm" 
                           variant="outline"
@@ -401,7 +390,7 @@ const Dashboard = () => {
                   ))
                 ) : (
                   <div className="text-center py-4 text-muted-foreground text-sm">
-                    <p>Complete your profile to get personalized recommendations</p>
+                    <p>No new suggestions right now. Browse all scholarships or update your profile.</p>
                     <Link to="/profile">
                       <Button variant="outline" size="sm" className="mt-2">
                         Complete Profile

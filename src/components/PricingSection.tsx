@@ -26,7 +26,7 @@ const plans = [
     features: [
       "Complete profile optimization",
       "Unlimited scholarship matches",
-      "AI acceptance likelihood scores",
+      "Scholarship match explanations",
       "Personalized application roadmaps",
       "Priority email support",
       "Essay review tools",
@@ -67,7 +67,7 @@ const PricingSection = () => {
             <span className="bg-gradient-primary bg-clip-text text-transparent"> Success Plan</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Start free and upgrade as you grow. All plans include our core AI matching technology 
+            Start free and upgrade as you grow. All plans include our profile matching tools
             and are designed with students' budgets in mind.
           </p>
         </div>
@@ -86,13 +86,13 @@ const PricingSection = () => {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative bg-gradient-card rounded-2xl p-8 shadow-card border animate-slide-up ${
+              className={`relative min-w-0 bg-gradient-card rounded-2xl p-5 sm:p-8 shadow-card border animate-slide-up ${
                 plan.popular 
-                  ? 'border-primary/50 ring-2 ring-primary/20 scale-105' 
+                  ? 'border-primary/50 ring-2 ring-primary/20 lg:scale-105'
                   : 'border-border/50 hover:border-primary/30'
               } transition-all duration-300 hover:-translate-y-1`}
               style={{ animationDelay: `${index * 0.1}s` }}
@@ -154,7 +154,7 @@ const PricingSection = () => {
                 <Button 
                   variant={plan.popular ? "hero" : "outline"} 
                   size="lg" 
-                  className="w-full"
+                  className="w-full whitespace-normal px-3"
                 >
                   {plan.cta}
                 </Button>
