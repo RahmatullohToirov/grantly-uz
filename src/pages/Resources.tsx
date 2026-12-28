@@ -1,7 +1,7 @@
 import { useState } from "react";
 import DashboardHeader from "@/components/DashboardHeader";
 import ChatBot from "@/components/ChatBot";
-import { Card, CardContent } from "@/components/ui/card";
+import { useSearchParams } from "react-router-dom";
 import { 
   Sparkles,
   Eye,
@@ -22,53 +22,47 @@ import ScholarshipFinder from "@/components/tools/ScholarshipFinder";
 import ScholarshipShadowMode from "@/components/tools/ScholarshipShadowMode";
 
 const Resources = () => {
-  const [openTool, setOpenTool] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const [openTool, selectTool] = useState<string | null>(params.get("tool") === "tracker" ? "tracker" : null);
+  function setOpenTool(tool: string | null) {
+    selectTool(tool);
+    if (!tool && params.has("tool")) setParams({}, { replace: true });
+  }
 
   const quickTools = [
-    { name: "AI Application Adviser", description: "Chat with AI for guidance", icon: Sparkles, color: "bg-gradient-to-br from-primary/20 to-secondary/20 text-primary", toolKey: "adviser" },
-    { name: "Scholarship Shadow Mode", description: "Rehearse applications privately", icon: Eye, color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-950 dark:text-cyan-400", toolKey: "shadow-mode" },
-    { name: "Scholarship Comparison", description: "Compare scholarships side-by-side", icon: Scale, color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400", toolKey: "comparison" },
-    { name: "AI Essay Builder", description: "Build compelling essays", icon: PenTool, color: "bg-purple-100 text-purple-600 dark:bg-purple-950 dark:text-purple-400", toolKey: "essay-builder" },
-    { name: "Application Tracker", description: "Track deadlines and progress", icon: Calendar, color: "bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400", toolKey: "tracker" },
-    { name: "Essay Analyzer", description: "AI-powered essay feedback", icon: Brain, color: "bg-pink-100 text-pink-600 dark:bg-pink-950 dark:text-pink-400", toolKey: "essay-analyzer" },
-    { name: "GPA Calculator", description: "Calculate and convert grades", icon: Calculator, color: "bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-400", toolKey: "gpa" },
-    { name: "Scholarship Finder", description: "Personalized recommendations", icon: Search, color: "bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400", toolKey: "finder" },
+    { name: "AI Application Adviser", description: "Chat with AI for guidance", icon: Sparkles, toolKey: "adviser" },
+    { name: "Scholarship Shadow Mode", description: "Rehearse applications privately", icon: Eye, toolKey: "shadow-mode" },
+    { name: "Scholarship Comparison", description: "Compare scholarships side-by-side", icon: Scale, toolKey: "comparison" },
+    { name: "AI Essay Builder", description: "Build compelling essays", icon: PenTool, toolKey: "essay-builder" },
+    { name: "Application Tracker", description: "Track deadlines and progress", icon: Calendar, toolKey: "tracker" },
+    { name: "Essay Analyzer", description: "AI-powered essay feedback", icon: Brain, toolKey: "essay-analyzer" },
+    { name: "GPA Calculator", description: "Calculate and convert grades", icon: Calculator, toolKey: "gpa" },
+    { name: "Scholarship Finder", description: "Personalized recommendations", icon: Search, toolKey: "finder" },
   ];
 
   return (
     <div className="min-h-screen bg-muted/30">
       <DashboardHeader />
-      <main className="container mx-auto px-6 py-8">
+      <main className="frame py-10">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Resources</h1>
+          <h1 className="route-title mb-3">Resources</h1>
           <p className="text-muted-foreground">
-            Essential tools to streamline your scholarship journey
+            Compare scholarships, work on essays and manage your applications.
           </p>
         </div>
 
         {/* Quick Tools */}
         <section>
-          <h2 className="text-2xl font-bold text-foreground mb-6">Quick Access Tools</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          <h2 className="text-2xl font-bold text-foreground mb-6">Application tools</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {quickTools.map((tool, index) => (
-              <Card 
-                key={index} 
-                className="bg-card border-border hover:shadow-soft transition-all duration-300 hover:scale-105 cursor-pointer animate-fade-in"
-                onClick={() => setOpenTool(tool.toolKey)}
-              >
-                <CardContent className="p-4 md:p-6 text-center">
-                  <div className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl ${tool.color} flex items-center justify-center mx-auto mb-3 md:mb-4`}>
-                    <tool.icon className="h-6 w-6 md:h-8 md:w-8" />
-                  </div>
-                  <h3 className="font-semibold text-card-foreground mb-1 md:mb-2 text-sm md:text-base">
-                    {tool.name}
-                  </h3>
-                  <p className="text-xs md:text-sm text-muted-foreground">
-                    {tool.description}
-                  </p>
-                </CardContent>
-              </Card>
+              <button key={tool.toolKey} onClick={() => setOpenTool(tool.toolKey)}
+                className="paper text-left transition hover:border-primary/40 hover:shadow-soft">
+                <span className="mb-5 grid h-10 w-10 place-items-center rounded-xl bg-accent text-primary"><tool.icon size={20} /></span>
+                <strong className="block text-lg tracking-tight">{tool.name}</strong>
+                <span className="mt-1 block text-sm text-muted-foreground">{tool.description}</span>
+              </button>
             ))}
           </div>
         </section>

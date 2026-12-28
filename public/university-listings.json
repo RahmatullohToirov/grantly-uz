@@ -1,0 +1,755 @@
+{
+  "soton": {
+    "checked": "2026-12-28T12:38:04.394Z",
+    "awards": [
+      {
+        "provider": "soton",
+        "title": "Sanctuary Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/sanctuary",
+        "subject": "Undergraduate and postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Saïd Foundation Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-said",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Commonwealth Master's Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-commonwealth-masters",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Global Postgraduate Excellence Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/global-excellence",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary China Postgraduate Excellence Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/china-excellence",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary India Postgraduate Excellence Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/india-excellence",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Nigeria Postgraduate Excellence Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/nigeria-excellence",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "GREAT Scholarships 2027 - Indonesia",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/great-scholarships-indonesia",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "GREAT Scholarships 2027 - Nigeria",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-great-nigeria",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "GREAT Scholarships 2027 - USA",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/scholarships-great-usa",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Spärck AI Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship",
+        "subject": "Postgraduate",
+        "audience": "UK select courses in chemistry, electronics and computer science, engineering, and mathematics",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Commonwealth Shared Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-commonwealth-shared",
+        "subject": "Postgraduate",
+        "audience": "International for 3 specific courses",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Faculty of Arts and Humanities Global Talent Award",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/arts-humanities-deans-global",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Southampton History Patricia Mather and Helen Patterson Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/history-patricia-mather-helen-patterson",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Philosophy David Humphris-Norman Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/philosophy-david-humphris-norman",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Winchester School of Art Inclusive Futures Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/inclusive-futures",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Faculty of Engineering and Physical Sciences Global Talent Award",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/engineering-physical-science-global",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Faculty of Environmental and Life Sciences Global Talent Award",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/environmental-life-science-deans-global",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Global Talent in Adult Nursing Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/global-talent-adult-nursing",
+        "subject": "Undergraduate and postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Postgraduate Taught Equitable Scholarship (Environmental and Life Sciences)",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/equitable",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Faculty of Medicine Global Talent Award",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/medicine-deans-global",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Faculty of Social Sciences Global Talent Award",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/social-science-deans-global",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Faculty of Social Sciences Global Talent Award - Law",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/social-science-law-deans-global",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Southampton Business School (MSc) Dean Scholarship (UK)",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/business-postgraduate-uk",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Southampton Education Civic Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-education-civic-scholarship",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Global Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Bangladesh Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-bangladesh",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary China Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-china",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Ghana Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-ghana",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary India Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-india",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Malaysia Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-malaysia",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Nigeria Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-nigeria",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Pakistan Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-pakistan",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Thailand Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-thailand",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary UAE Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-uae",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary USA Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-usa",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Vietnam Postgraduate University of Southampton Business School Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-excellence-vietnam",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Dean of Southampton Business School Global Talent Award - MBA",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/southampton-business-school-deans-global-mba",
+        "subject": "Postgraduate",
+        "audience": "UK and international",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "University of Southampton Business School - AMBA & BGA Diamond Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/amba-bga-diamond",
+        "subject": "Postgraduate",
+        "audience": "UK and international",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Black Futures Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/black-futures",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Commonwealth PhD Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-commonwealth-phd",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "HESPAL - Higher Education Scholarships for Palestinians",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/hespal-higher-education-scholarships-for-palestinians",
+        "subject": "Postgraduate",
+        "audience": "",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Presidential bursaries",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/presidential-bursaries",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "South Coast Doctoral Training Partnership Social Science (SCDTP) PhD studentships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/scdtp-old",
+        "subject": "Postgraduate",
+        "audience": "UK and international",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Social Impact Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/social-impact",
+        "subject": "Postgraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Becas Chile Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-becas-chile",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Chevening Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-chevening",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "China Scholarship Council Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-china-scholarship-council",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "COLFUTURO Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-colfuturo",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "FIDERH Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-fiderh",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Fulbright Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-fulbright",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "FUNED Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-funed",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Marshall Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-marshall",
+        "subject": "Postgraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Ignite Your Success Scholarship",
+        "link": "https://www.southampton.ac.uk/studentservices/money-matters/student-funding/ignite.page",
+        "subject": "Undergraduate",
+        "audience": "UK or EU with Home fee status",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "UoS and Cowrie Foundation Scholarship",
+        "link": "https://www.southampton.ac.uk/studentservices/money-matters/student-funding/cowrie-foundation-scholarship.page",
+        "subject": "Undergraduate",
+        "audience": "UK Home fee status",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "75th Anniversary Undergraduate Excellence Scholarships",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/undergraduate-global-excellence",
+        "subject": "Undergraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Engineering Excellence Scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/engineering-excellence-scholarship",
+        "subject": "Undergraduate",
+        "audience": "UK",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Southampton Canadian Prestige Scholarship for Law",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/canadian-prestige-law",
+        "subject": "Undergraduate",
+        "audience": "International",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "soton",
+        "title": "Physics and Astronomy Achievement scholarship",
+        "link": "https://www.southampton.ac.uk/study/fees-funding/scholarships/undergraduate-uk/southampton-physics-astronomy-achievement",
+        "subject": "Undergraduate",
+        "audience": "UK and international",
+        "value": "",
+        "deadline": null
+      }
+    ]
+  },
+  "uq": {
+    "checked": "2026-12-28T12:38:04.394Z",
+    "awards": [
+      {
+        "provider": "uq",
+        "title": "Graduate Research School Scholarships (UQGRSS) – includes Research Training Program (RTP)",
+        "link": "https://scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp",
+        "subject": "All study areas",
+        "audience": "Academic excellence",
+        "value": "Living stipend of A$40,600 per annum tax free (2027 rate), indexed annually, Single Overseas Student Health Cover (OSHC)",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "The Queensland Commitment Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/queensland-commitment-scholarship",
+        "subject": "All study areas",
+        "audience": "Financial hardship",
+        "value": "A$7,000 per year",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "4MBS Musica Viva Sid Page Memorial Prize in Chamber Music",
+        "link": "https://scholarships.uq.edu.au/scholarship/4mbs-musica-viva-sid-page-memorial-prize-chamber-music",
+        "subject": "All study areas",
+        "audience": "Creative excellence",
+        "value": "",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "A.B. Walkom Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/ab-walkom-scholarship",
+        "subject": "Science and mathematics",
+        "audience": "Academic excellence",
+        "value": "At least A$4,500",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Aboriginal and Torres Strait Islander Research Scholarships",
+        "link": "https://scholarships.uq.edu.au/scholarship/aboriginal-and-torres-strait-islander-research-scholarships",
+        "subject": "All study areas",
+        "audience": "Aboriginal and/or Torres Strait Islander, Academic excellence",
+        "value": "Living stipend of A$50,600 per annum (2027 rate), indexed annually, your tuition fees covered",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "A.G. McCready Memorial Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/ag-mccready-memorial-scholarship",
+        "subject": "Arts, humanities and social sciences",
+        "audience": "Academic excellence",
+        "value": "Equal to the annual income from the fund",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Alumni Friends Reisner Prize for UQ Music Composition",
+        "link": "https://scholarships.uq.edu.au/scholarship/alumni-friends-reisner-prize-uq-music-composition",
+        "subject": "Arts, humanities and social sciences",
+        "audience": "Creative excellence",
+        "value": "money equal to the annual income from the fund",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "ARC Centre of Excellence for Indigenous Futures Top-Up Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/arc-centre-excellence-indigenous-futures-top-scholarship",
+        "subject": "Arts, humanities and social sciences, Business and economics, Education, Health and medicine, Law",
+        "audience": "Aboriginal and/or Torres Strait Islander, Academic excellence",
+        "value": "A$20,000 per annum; A$5000 per annum research support funds",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "The Archibald Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/archibald-scholarship",
+        "subject": "Business and economics",
+        "audience": "Academic excellence",
+        "value": "At least A$10,000",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Barbara Hebden Music Bursary",
+        "link": "https://scholarships.uq.edu.au/scholarship/barbara-hebden-music-bursary",
+        "subject": "Arts, humanities and social sciences",
+        "audience": "Creative excellence",
+        "value": "At least A$10,000",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "O'Brien Family Prize for Wind and Brass",
+        "link": "https://scholarships.uq.edu.au/scholarship/obrien-family-prize-wind-and-brass",
+        "subject": "All study areas",
+        "audience": "Creative excellence",
+        "value": "Money equal to the annual income from the fund",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Burnett William Wendorff Memorial Prize for Classical Piano",
+        "link": "https://scholarships.uq.edu.au/scholarship/burnett-william-wendorff-memorial-prize-classical-piano",
+        "subject": "Arts, humanities and social sciences",
+        "audience": "Creative excellence",
+        "value": "money equal to the annual income from the fund",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Charles M. Lilley Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/charles-m-lilley-scholarship",
+        "subject": "Health and medicine",
+        "audience": "Academic excellence",
+        "value": "A$35,000 p.a.",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "CONACYT Mexican Scholarship Program",
+        "link": "https://scholarships.uq.edu.au/scholarship/conacyt-mexican-scholarship-program",
+        "subject": "Agriculture and animal sciences, Architecture, design and urban planning, Business and economics, Computer science and IT, Education, Environment, Health and medicine, Science and mathematics",
+        "audience": "Academic excellence, Experiences and employability",
+        "value": "Partially funded tuition fees, living allowance",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "CRC TiME Top-Up Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/crc-time-top-scholarship",
+        "subject": "Engineering, Environment",
+        "audience": "Academic excellence",
+        "value": "A$10,000 per annum, plus additional living expense support",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Donald Tugby Musicology Prize",
+        "link": "https://scholarships.uq.edu.au/scholarship/donald-tugby-musicology-prize",
+        "subject": "Arts, humanities and social sciences",
+        "audience": "Academic excellence",
+        "value": "money equal to the annual income from the fund",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Duncan McNaughton Scholarship",
+        "link": "https://scholarships.uq.edu.au/scholarship/duncan-mcnaughton-scholarship",
+        "subject": "Science and mathematics",
+        "audience": "Academic excellence",
+        "value": "May vary",
+        "deadline": null
+      },
+      {
+        "provider": "uq",
+        "title": "Ethel Osborn Prize",
+        "link": "https://scholarships.uq.edu.au/scholarship/ethel-osborn-prize",
+        "subject": "Arts, humanities and social sciences",
+        "audience": "Creative excellence",
+        "value": "money equal to the annual income from the fund",
+        "deadline": null
+      }
+    ]
+  },
+  "swan": {
+    "checked": "2026-12-28T12:38:04.394Z",
+    "awards": [
+      {
+        "provider": "swan",
+        "title": "Shock and Vibration Mitigation in Rotary Steerable Tools (RS1007)",
+        "link": "https://www.swansea.ac.uk/postgraduate/scholarships/research/non-linear-dynamics-vibration-attenuation-phd-epsrc-dtech-rs1007.php",
+        "subject": "Nonlinear Dynamics/Vibration Attenuation",
+        "audience": "UK and international applicants",
+        "value": "",
+        "deadline": "2027-02-01"
+      },
+      {
+        "provider": "swan",
+        "title": "EPSRC Centre for Doctoral Training in UK Semiconductor Industry Future Skills (Enhanced Stipend) (RS1008)",
+        "link": "https://www.swansea.ac.uk/postgraduate/scholarships/research/semiconductor-science-and-engineering-epsrc-uksifs-rs1008.php",
+        "subject": "Semiconductor Science and Engineering",
+        "audience": "UK fee eligible applicants only",
+        "value": "",
+        "deadline": "2027-02-01"
+      },
+      {
+        "provider": "swan",
+        "title": "Formation of antihydrogen molecular ions for precision measurements of fundamental symmetry (RS1009)",
+        "link": "https://www.swansea.ac.uk/postgraduate/scholarships/research/physics-formation-of-antihydrogen-molecular-ions-phd-rs1009.php",
+        "subject": "Physics",
+        "audience": "UK and international applicants",
+        "value": "",
+        "deadline": "2027-02-01"
+      },
+      {
+        "provider": "swan",
+        "title": "Narratives of National Security and Welsh Identity: The Epynt and the Sennybridge Training Area, 1939 to the Present (RS1010)",
+        "link": "https://www.swansea.ac.uk/postgraduate/scholarships/research/history-narratives-of-national-security-and-welsh-identity-rs1010.php",
+        "subject": "History",
+        "audience": "UK fee eligible applicants only",
+        "value": "",
+        "deadline": "2027-02-19"
+      },
+      {
+        "provider": "swan",
+        "title": "Parallel Bilingual Journalism and the Representation of Cymru's Cultural Life (RS1011)",
+        "link": "https://www.swansea.ac.uk/postgraduate/scholarships/research/journalism-studies-parallel-bilingual-journalism-rs1011.php",
+        "subject": "Journalism Studies",
+        "audience": "UK fee eligible applicants only",
+        "value": "",
+        "deadline": "2027-02-19"
+      }
+    ]
+  }
+}

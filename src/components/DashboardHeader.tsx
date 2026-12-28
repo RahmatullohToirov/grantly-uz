@@ -3,7 +3,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Home, Search, BarChart3, Users, BookOpen, User, LogOut, PlayCircle, MessageCircle, Menu, X, Shield } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/hooks/useProfile";
-import { useNavigate, Link } from "react-router-dom";
+import { Brand } from "./Brand";
+import { useNavigate, NavLink, Link } from "react-router-dom";
 import { useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useIsAdmin } from "@/hooks/useAdmin";
@@ -39,38 +40,24 @@ const DashboardHeader = () => {
   const navigationItems = [
     { href: "/dashboard", icon: Home, label: "Dashboard" },
     { href: "/scholarships", icon: Search, label: "Scholarships" },
-    { href: "/video-learning", icon: PlayCircle, label: "Learning Hub" },
-    { href: "/mentor-matching", icon: Users, label: "Expert Connect" },
+    { href: "/video-learning", icon: PlayCircle, label: "Learning" },
+    { href: "/mentor-matching", icon: Users, label: "Mentors" },
     { href: "/community", icon: MessageCircle, label: "Community" },
     { href: "/resources", icon: BookOpen, label: "Resources" },
   ];
 
   return (
     <header className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
-      <div className="container mx-auto px-4 sm:px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo - responsive sizing */}
-          <div className="flex items-center space-x-2">
-            <Link to="/dashboard" className="flex items-center space-x-2">
-              <img 
-                src="/lovable-uploads/d5d5abbb-a27e-4b06-8508-d663f6314de3.png" 
-                alt="Grantly - Find. Apply. Achieve." 
-                className="h-10 sm:h-12 md:h-14 w-auto hover:scale-105 transition-transform"
-              />
-            </Link>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-6">
-            {navigationItems.map((item) => (
-              <Link
-                key={item.href}
-                to={item.href}
-                className="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-colors"
-              >
-                <item.icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </Link>
+      <div className="frame">
+        <div className="flex h-[70px] items-center justify-between lg:h-20">
+          <Brand home="/dashboard" />
+          <nav className="hidden items-center gap-4 xl:gap-6 lg:flex" aria-label="Workspace">
+            {navigationItems.map(item => (
+              <NavLink key={item.href} to={item.href} className={({ isActive }) =>
+                "border-b-2 py-2 text-sm xl:text-[15px] font-bold transition-colors " +
+                (isActive ? "text-primary border-primary" : "text-muted-foreground border-transparent hover:text-primary")}>
+                {item.label}
+              </NavLink>
             ))}
           </nav>
 
@@ -81,7 +68,7 @@ const DashboardHeader = () => {
               <ThemeToggle />
             </div>
             
-            <div className="hidden sm:inline-flex">
+            <div className="inline-flex">
               <NotificationBell />
             </div>
             
@@ -99,7 +86,7 @@ const DashboardHeader = () => {
             {/* User Avatar - Hidden on smallest screens */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-8 w-8 rounded-full hidden sm:inline-flex">
+                <Button variant="ghost" aria-label="Open account menu" className="relative h-8 w-8 rounded-full p-0">
                   <Avatar className="h-8 w-8">
                     <AvatarImage src={avatarUrl} alt={displayName || user?.email} />
                     <AvatarFallback>
@@ -147,7 +134,7 @@ const DashboardHeader = () => {
       
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-sm">
+        <div className="max-h-[calc(100dvh-70px)] overflow-y-auto lg:hidden border-t border-border bg-background/95 backdrop-blur-sm">
           <nav className="container mx-auto px-4 py-4 space-y-3">
             {/* Settings Section for Mobile - Only on smallest screens */}
             <div className="flex items-center justify-between pb-3 border-b border-border sm:hidden">

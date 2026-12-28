@@ -9,7 +9,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Calendar, Clock, CheckCircle2, AlertCircle, FileText, ExternalLink } from "lucide-react";
-import { format, differenceInDays, isPast } from "date-fns";
+import { format } from "date-fns";
+import { deadlineInfo } from "@/lib/scholarshipDeadline";
 
 interface ApplicationTrackerProps {
   open: boolean;
@@ -48,27 +49,26 @@ export default function ApplicationTracker({ open, onOpenChange }: ApplicationTr
     }
   };
 
-  const getDaysUntilDeadline = (deadline: string | null) => {
-    if (!deadline) return null;
-    const days = differenceInDays(new Date(deadline), new Date());
-    return days;
-  };
+  function normalized(status: string | null) {
+    const key = status?.toLowerCase().replace(" ", "_") ?? "in_progress";
+    return key === "applied" ? "submitted" : key;
+  }
 
   const filteredApplications = applications.filter((app) => {
     if (filter === "all") return true;
-    return app.status === filter;
+    return normalized(app.status) === filter;
   });
 
   const stats = {
     total: applications.length,
-    inProgress: applications.filter((a) => a.status === "in_progress").length,
-    submitted: applications.filter((a) => a.status === "submitted").length,
-    accepted: applications.filter((a) => a.status === "accepted").length,
+    inProgress: applications.filter((a) => normalized(a.status) === "in_progress").length,
+    submitted: applications.filter((a) => normalized(a.status) === "submitted").length,
+    accepted: applications.filter((a) => normalized(a.status) === "accepted").length,
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 gap-0">
+      <DialogContent className="max-w-4xl h-[90dvh] overflow-y-auto flex flex-col p-0 gap-0">
         <DialogHeader className="px-6 py-4 border-b border-border">
           <DialogTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
@@ -78,7 +78,7 @@ export default function ApplicationTracker({ open, onOpenChange }: ApplicationTr
 
         {/* Stats */}
         <div className="px-6 py-4 border-b border-border">
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Card className="bg-muted/50">
               <CardContent className="p-4 text-center">
                 <p className="text-2xl font-bold">{stats.total}</p>
@@ -120,7 +120,7 @@ export default function ApplicationTracker({ open, onOpenChange }: ApplicationTr
           ))}
         </div>
 
-        <ScrollArea className="flex-1 px-6 py-4">
+        <ScrollArea className="min-h-48 flex-1 px-6 py-4">
           {isLoading ? (
             <div className="text-center py-8 text-muted-foreground">Loading applications...</div>
           ) : filteredApplications.length === 0 ? (
@@ -135,17 +135,17 @@ export default function ApplicationTracker({ open, onOpenChange }: ApplicationTr
             <div className="space-y-4">
               {filteredApplications.map((app) => {
                 const deadline = app.scholarship?.deadline;
-                const daysLeft = getDaysUntilDeadline(deadline);
-                const isOverdue = deadline && isPast(new Date(deadline));
+                const { days: daysLeft, label } = deadlineInfo(deadline ?? null);
+                const isOverdue = daysLeft !== null && daysLeft < 0;
 
                 return (
                   <Card key={app.id} className="hover:shadow-md transition-shadow">
                     <CardContent className="p-4">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-2">
+                          <div className="flex flex-wrap items-center gap-2 mb-2">
                             <h3 className="font-semibold truncate">{app.scholarship?.title}</h3>
-                            <Badge className={getStatusColor(app.status || "in_progress")}>
+                            <Badge className={getStatusColor(normalized(app.status))}>
                               {app.status?.replace("_", " ") || "In Progress"}
                             </Badge>
                           </div>
@@ -157,7 +157,7 @@ export default function ApplicationTracker({ open, onOpenChange }: ApplicationTr
                             {deadline && (
                               <span className={`flex items-center gap-1 ${isOverdue ? "text-red-500" : daysLeft !== null && daysLeft <= 7 ? "text-orange-500" : ""}`}>
                                 <Calendar className="h-4 w-4" />
-                                {isOverdue ? "Overdue" : `${daysLeft} days left`}
+                                {label}
                               </span>
                             )}
                           </div>
@@ -168,7 +168,7 @@ export default function ApplicationTracker({ open, onOpenChange }: ApplicationTr
                         <div className="flex gap-2">
                           {app.scholarship?.link && (
                             <Button variant="outline" size="sm" asChild>
-                              <a href={app.scholarship.link} target="_blank" rel="noopener noreferrer">
+                              <a aria-label="Open scholarship" href={app.scholarship.link} target="_blank" rel="noopener noreferrer">
                                 <ExternalLink className="h-4 w-4" />
                               </a>
                             </Button>

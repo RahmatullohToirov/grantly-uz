@@ -83,7 +83,7 @@ export default {
 				'button': 'var(--shadow-button)'
 			},
 			fontFamily: {
-				sans: ['Inter', 'system-ui', 'sans-serif']
+				sans: ['Satoshi', 'Inter', 'system-ui', 'sans-serif']
 			},
 			keyframes: {
 				'accordion-down': {

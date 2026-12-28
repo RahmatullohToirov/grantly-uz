@@ -1,7 +1,5 @@
 import { useMemo } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CalendarIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import { deadlineInfo } from "@/lib/scholarshipDeadline";
 import { useTrackedScholarships } from "@/hooks/useDashboardData";
 import { useSavedScholarships } from "@/hooks/useScholarships";
@@ -32,70 +30,30 @@ export const DeadlineCalendar = () => {
     return [...items.values()].sort((a, b) => a.daysUntil - b.daysUntil).slice(0, 5);
   }, [trackedScholarships, savedScholarships, today]);
 
-  const getUrgencyColor = (daysUntil: number) => {
-    if (daysUntil <= 3) return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400';
-    if (daysUntil <= 7) return 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400';
-    if (daysUntil <= 14) return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400';
-    return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400';
-  };
-
-  if (upcomingDeadlines.length === 0) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CalendarIcon className="h-5 w-5" />
-            Upcoming Deadlines
-          </CardTitle>
-          <CardDescription>
-            Your saved and tracked scholarship deadlines
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground text-center py-4">
-            No upcoming deadlines. Save some scholarships to track their deadlines!
-          </p>
-        </CardContent>
-      </Card>
-    );
-  }
-
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <CalendarIcon className="h-5 w-5" />
-          Upcoming Deadlines
-        </CardTitle>
-        <CardDescription>
-          {upcomingDeadlines.length} deadline{upcomingDeadlines.length !== 1 ? 's' : ''} coming up
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+    <section className="paper">
+      <h2 className="paper-title">Upcoming deadlines</h2>
+      {upcomingDeadlines.length ? <ul className="mt-2 divide-y">
         {upcomingDeadlines.map(item => (
-          <div 
-            key={item.id} 
-            className="flex items-center justify-between p-3 rounded-lg border bg-card"
-          >
-            <div className="flex-1 min-w-0 mr-3">
-              <p className="font-medium text-sm truncate">{item.title}</p>
-              <p className="text-xs text-muted-foreground">
-                {item.deadline}
-              </p>
+          <li key={item.id} className="flex items-center gap-3 py-4">
+            <div aria-hidden="true" className="grid h-14 w-14 shrink-0 place-content-center rounded-xl bg-accent text-center text-primary">
+              <span className="text-xs font-bold uppercase">{item.deadline.slice(0, 3)}</span>
+              <span className="text-xl font-bold leading-6">{item.deadline.split(" ")[1].replace(",", "")}</span>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <Badge variant="outline" className="text-xs">
-                {item.type === 'applied' ? 'Applied' : 'Saved'}
-              </Badge>
-              <Badge className={`text-xs ${getUrgencyColor(item.daysUntil)}`}>
-                {item.daysUntil === 0 ? 'Today' : 
-                 item.daysUntil === 1 ? '1 day' : 
-                 `${item.daysUntil} days`}
-              </Badge>
+            <div className="min-w-0">
+              <Link className="line-clamp-2 break-words font-bold hover:underline" to={item.type === "saved"
+                ? "/scholarships?tab=saved&award=" + encodeURIComponent(item.id) : "/resources?tool=tracker"}>{item.title}</Link>
+              <div className="mt-1 flex flex-wrap gap-2 text-sm text-muted-foreground">
+                <span>{item.type === "saved" ? "Saved" : "Tracked"}</span>·
+                <span className={item.daysUntil <= 3 ? "font-bold text-amber-800 dark:text-amber-200" : ""}>
+                  {item.daysUntil === 0 ? "Today" : item.daysUntil === 1 ? "1 day left" : item.daysUntil + " days left"}
+                </span>
+              </div>
             </div>
-          </div>
+          </li>
         ))}
-      </CardContent>
-    </Card>
+      </ul> : <p className="my-3 text-sm text-muted-foreground">Save or track a scholarship with a closing date to see it here.</p>}
+      <Link to="/scholarships?tab=deadlines" className="inline-block text-sm font-bold text-primary">Browse deadlines →</Link>
+    </section>
   );
 };

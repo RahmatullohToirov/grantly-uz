@@ -65,22 +65,14 @@ const Pricing = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        {/* Hero Section */}
-        <section className="py-20 bg-gradient-primary relative overflow-hidden">
-          <div className="absolute inset-0 bg-secondary/10"></div>
-          <div className="container mx-auto px-6 text-center relative z-10">
-            <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in">
-              Choose Your Success Plan
-            </h1>
-            <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto mb-8 animate-slide-up">
-              Start free and upgrade as you grow. All plans include our profile matching tools
-              and are designed with students' budgets in mind.
-            </p>
-          </div>
-        </section>
+        <header className="frame pt-14 text-center">
+          <p className="kicker mb-4">Pricing</p>
+          <h1 className="display text-5xl md:text-6xl">Choose a plan</h1>
+          <p className="mx-auto mt-4 max-w-lg text-lg text-muted-foreground">Start with a free account. Compare the tools available for your scholarship applications.</p>
+        </header>
 
         {/* Pricing Plans */}
-        <section className="py-24 bg-background">
+        <section className="py-12 bg-background">
           <div className="container mx-auto px-6">
             {/* Early Access Banner */}
             <div className="max-w-3xl mx-auto mb-12">
@@ -100,9 +92,9 @@ const Pricing = () => {
               {plans.map((plan, index) => (
                 <div
                   key={index}
-                  className={`relative min-w-0 bg-gradient-card rounded-2xl p-5 sm:p-8 shadow-card border animate-slide-up ${
+                  className={`relative min-w-0 bg-card rounded-2xl p-5 sm:p-8 shadow-card border animate-slide-up ${
                     plan.popular 
-                      ? 'border-primary/50 ring-2 ring-primary/20 lg:scale-105'
+                      ? 'border-primary/50 ring-2 ring-primary/20 '
                       : 'border-border/50 hover:border-primary/30'
                   } transition-all duration-300 hover:-translate-y-1`}
                   style={{ animationDelay: `${index * 0.1}s` }}
@@ -110,7 +102,7 @@ const Pricing = () => {
                   {/* Popular badge */}
                   {plan.popular && (
                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                      <div className="bg-gradient-primary text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-1 shadow-button">
+                      <div className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-1 shadow-button">
                         <Star className="w-4 h-4" />
                         <span>Most Popular</span>
                       </div>
@@ -242,10 +234,10 @@ const Pricing = () => {
               Ready to Start Your Success Journey?
             </h2>
             <p className="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-              Join thousands of students who are already using Grantly to find and win scholarships — free during early access.
+              Create a free account to compare scholarships and keep track of applications.
             </p>
             <SignUpModal>
-              <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+              <Button size="lg" variant="outline" className="bg-background text-primary hover:bg-accent">
                 Start Free Today
               </Button>
             </SignUpModal>

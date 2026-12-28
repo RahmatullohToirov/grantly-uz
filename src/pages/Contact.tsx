@@ -1,198 +1,37 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { 
-  Mail, 
-  HelpCircle,
-  Users,
-  FileText
-} from "lucide-react";
+import { Mail, Plus } from "lucide-react";
 
-const Contact = () => {
-  const supportTopics = [
-    {
-      icon: HelpCircle,
-      title: "General Questions",
-      description: "How Grantly works, features, and getting started"
-    },
-    {
-      icon: Users,
-      title: "Account & Billing",
-      description: "Subscription plans, payments, and account management"
-    },
-    {
-      icon: FileText,
-      title: "Technical Support",
-      description: "Bug reports, app issues, and troubleshooting"
-    }
-  ];
+const questions = [
+  ["How do I report a listing that has changed?", "Email the scholarship title and the official university link. For deadlines or eligibility questions, contact the provider directly."],
+  ["How often does the directory change?", "Grantly checks selected university pages daily. If a source is unavailable, its last successful results stay visible. Confirm dates with the university before applying."],
+  ["Where are my bookmarks?", "Choose Saved on this device in the university directory. Those bookmarks belong to the browser you used. Scholarships saved in the account catalog appear in your Saved tab."],
+  ["What does a match mean?", "A match means the available structured criteria agree with your profile. Read the full scholarship rules for exceptions and additional requirements."],
+  ["Can I explore before signing up?", "Yes. Search university listings, try a sample match or download a published deadline without an account. Sign in to compare profile details and track applications."],
+];
 
-  const faqs = [
-    {
-      question: "How does Grantly find scholarships for me?",
-      answer: "Our AI algorithm analyzes your profile, academic background, interests, and goals to match you with relevant scholarships and opportunities from our database of thousands of options."
-    },
-    {
-      question: "Is Grantly really free to use?",
-      answer: "Yes! Our basic plan is completely free and includes scholarship matching, basic tracking, and access to our community. Premium features like advanced analytics and mentorship require a subscription."
-    },
-    {
-      question: "Can I track scholarships I found outside of Grantly?",
-      answer: "Absolutely! You can manually add any scholarship or opportunity to your dashboard and track its progress through our application management system."
-    },
-    {
-      question: "How accurate are the success probability scores?",
-      answer: "Our probability scores are based on historical data, your profile strength, and competition analysis. While not guaranteed, they provide a realistic assessment to help you prioritize applications."
-    },
-    {
-      question: "Do you support international students?",
-      answer: "Yes! Grantly supports students from all countries and includes scholarships for studying abroad, international programs, and country-specific opportunities."
-    }
-  ];
-
+export default function Contact() {
   return (
-    <div className="min-h-screen bg-background">
+    <>
       <Header />
-      <main>
-        {/* Hero Section */}
-        <section className="py-20 bg-gradient-primary relative overflow-hidden">
-          <div className="absolute inset-0 bg-secondary/10"></div>
-          <div className="container mx-auto px-6 text-center relative z-10">
-            <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in">
-              Get In Touch
-            </h1>
-            <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto mb-8 animate-slide-up">
-              Ready to start your scholarship journey? Have questions about our platform? We're here to help you succeed.
-            </p>
-          </div>
+      <main className="frame grid gap-10 py-12 lg:grid-cols-[2fr_3fr] lg:py-24">
+        <div>
+          <p className="kicker mb-5">Contact</p>
+          <h1 className="display text-5xl sm:text-6xl">How can we help?</h1>
+          <p className="my-5 max-w-sm leading-relaxed text-muted-foreground">For a question about your account or a correction to a listing, email Grantly. Leave out passwords and private documents.</p>
+          <a className="inline-flex items-center gap-3 rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground" href="mailto:info@grantly.uz"><Mail size={18}/> info@grantly.uz</a>
+        </div>
+        <section className="paper">
+          <h2 className="mb-5 text-2xl font-bold tracking-tight">Common questions</h2>
+          {questions.map(([title, answer]) => <details key={title} className="group border-t py-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">{title}<Plus className="shrink-0 group-open:rotate-45" size={19}/></summary>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{answer}</p>
+          </details>)}
         </section>
-
-        {/* Contact Form */}
-        <section className="py-16 bg-muted/30">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                  Send Us a Message
-                </h2>
-                <p className="text-lg text-muted-foreground">
-                  Fill out the form below and we'll get back to you soon
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-12">
-                {/* Contact Form */}
-                <Card className="bg-card border-border">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-card-foreground">
-                      Contact Form
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="text-sm font-medium text-card-foreground">First Name</label>
-                        <Input placeholder="John" />
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-card-foreground">Last Name</label>
-                        <Input placeholder="Doe" />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-card-foreground">Email</label>
-                      <Input type="email" placeholder="john@example.com" />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-card-foreground">Subject</label>
-                      <Input placeholder="How can we help?" />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-card-foreground">Message</label>
-                      <Textarea 
-                        placeholder="Tell us more about your question or issue..."
-                        rows={5}
-                      />
-                    </div>
-                    <Button className="w-full" onClick={() => alert('Message sent successfully! We\'ll get back to you soon.')}>
-                      Send Message
-                      <Mail className="h-4 w-4 ml-2" />
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                {/* Support Topics */}
-                <div>
-                  <h3 className="text-2xl font-bold text-foreground mb-6">
-                    Common Topics
-                  </h3>
-                  <div className="space-y-4">
-                    {supportTopics.map((topic, index) => (
-                      <Card key={index} className="bg-card border-border">
-                        <CardContent className="p-4">
-                          <div className="flex items-start gap-3">
-                            <topic.icon className="h-6 w-6 text-primary mt-1" />
-                            <div>
-                              <h4 className="font-semibold text-card-foreground mb-1">
-                                {topic.title}
-                              </h4>
-                              <p className="text-sm text-muted-foreground">
-                                {topic.description}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ Section */}
-        <section className="py-16 bg-gradient-to-br from-primary/5 to-secondary/5">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                Quick answers to common questions about Grantly
-              </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto space-y-6">
-              {faqs.map((faq, index) => (
-                <Card key={index} className="bg-card/80 backdrop-blur-sm border-border hover:shadow-elegant transition-all duration-300 hover:scale-[1.01]">
-                  <CardContent className="p-8">
-                    <h3 className="text-xl font-bold text-card-foreground mb-4 flex items-center">
-                      <span className="bg-primary/10 text-primary rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
-                        {index + 1}
-                      </span>
-                      {faq.question}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed text-lg ml-12">
-                      {faq.answer}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
       </main>
       <Footer />
       <ChatBot />
-    </div>
+    </>
   );
-};
-
-export default Contact;
+}

@@ -14,6 +14,7 @@ LIVE = "https://grantly.uz/"
 TODAY = datetime.now(timezone.utc).date().isoformat()
 PROFILE = dict(
     id="fictional",
+    full_name="Samira Example",
     field_of_study="Computer Science",
     education_level="Bachelor's Degree",
     gpa=3.2,
@@ -58,6 +59,10 @@ def mock(route):
         return route.fulfill(json=False, headers=headers)
     assert route.request.method in ("GET", "HEAD")
     name = url.path.split("/")[-1]
+    if route.request.method == "HEAD":
+        headers["Content-Range"] = "0-0/1" if name == "user_favorites" else "*/0"
+        headers["Access-Control-Expose-Headers"] = "Content-Range"
+        return route.fulfill(status=200, headers=headers)
     records = {
         "profiles": [PROFILE],
         "user_favorites": [{"scholarships": SAMPLES[0]}],
@@ -152,9 +157,72 @@ def demo(browser, width, live, capture):
     page.keyboard.press("Escape")
     expect(modal).to_have_count(0)
     expect(button).to_be_focused()
+    if width in (320, 390, 1360):
+        directory(page, live, width, capture)
     assert not errors, errors
     page.context.close()
     print("Sample GPA, dialog, keyboard and overflow passed", width)
+
+
+def directory(page, live, width, capture):
+    region = page.get_by_role("region", name="University directory")
+    awards = region.get_by_role("article")
+    expect(awards.first).to_be_visible()
+    if capture and width == 1360:
+        page.mouse.move(0, 0)
+        page.evaluate("document.querySelector('#directory').scrollIntoView()")
+        page.screenshot(path=ROOT / "docs/directory.png", animations="disabled")
+    field = page.get_by_role("searchbox", name="Find a university scholarship")
+    field.fill("Queensland")
+    field.press("Enter")
+    expect(region.get_by_role("searchbox")).to_have_value("Queensland")
+    expect(awards.first).to_contain_text("University of Queensland")
+    for card in awards.all():
+        url = card.get_by_role("link", name="View at university").get_attribute("href")
+        assert url.startswith("https://scholarships.uq.edu.au/scholarship/")
+    region.get_by_role("button", name="Clear filters").click()
+    university = region.get_by_role("combobox", name="University", exact=True)
+    university.select_option("soton")
+    expect(awards.first).to_contain_text("University of Southampton")
+    if region.get_by_role("button", name="Show more").count():
+        region.get_by_role("button", name="Show more").click()
+        assert awards.count() > 6
+    university.select_option("")
+    view = region.get_by_role("combobox", name="Show listings")
+    view.select_option("dated")
+    for calendar in region.get_by_role("link", name="Add to calendar").all():
+        event = unquote(calendar.get_attribute("href"))
+        assert "BEGIN:VCALENDAR" in event and "DTSTART;VALUE=DATE:" in event
+    view.select_option("all")
+    awards.first.get_by_role("button").click()
+    view.select_option("saved")
+    expect(awards).to_have_count(1)
+    page.reload()
+    view.select_option("saved")
+    expect(awards).to_have_count(1)
+    awards.first.get_by_role("button").click()
+    expect(awards).to_have_count(0)
+    region.get_by_role("button", name="Clear filters").click()
+    region.scroll_into_view_if_needed()
+    fit(page)
+    if not live:
+        page.get_by_role("button", name="Sign in", exact=True).click()
+        expect(page.get_by_role("dialog")).to_contain_text("Welcome back")
+        fit(page)
+        page.keyboard.press("Escape")
+        expect(page.get_by_role("dialog")).to_have_count(0)
+        if width < 600:
+            page.get_by_role("button", name="Toggle menu").click()
+            page.get_by_role("button", name="Create free account", exact=True).click()
+        else:
+            page.get_by_role("button", name="Get started free").click()
+        expect(page.get_by_role("dialog")).to_contain_text("Create your account")
+        fit(page)
+        page.keyboard.press("Escape")
+        expect(page.get_by_role("dialog")).to_have_count(0)
+        page.get_by_role("button", name="Use dark theme").click()
+        expect(page.locator("html")).to_have_class("dark")
+        fit(page)
 
 
 def protected(browser, width, capture):
@@ -217,6 +285,21 @@ def protected(browser, width, capture):
     expect(page.get_by_text("Needs review", exact=True)).to_have_count(2)
     expect(page.get_by_text("Campus Computing Award", exact=True)).to_have_count(1)
     fit(page)
+    if capture and width == 1360:
+        page.screenshot(path=ROOT / "docs/dashboard.png", animations="disabled")
+    page.get_by_role("link", name="Campus Computing Award").click()
+    expect(page.get_by_role("dialog")).to_contain_text("Due today")
+    page.get_by_role("dialog").get_by_role("button", name="Close", exact=True).click()
+    expect(page.get_by_role("dialog")).to_have_count(0)
+    page.get_by_role("tab", name="Universities").click()
+    expect(page.get_by_role("article").first).to_be_visible()
+    fit(page)
+    page.goto(ORIGIN + "/resources?tool=tracker")
+    expect(page.get_by_role("dialog")).to_contain_text("Application Tracker")
+    fit(page)
+    page.goto(ORIGIN + "/profile")
+    expect(page.get_by_role("tab", name="Academic")).to_be_visible()
+    fit(page)
     assert not errors, errors
     page.context.close()
     print(
@@ -231,7 +314,7 @@ if __name__ == "__main__":
     opts.add_argument(
         "--live",
         action="store_true",
-        help="Test only the signed-out sample at grantly.uz",
+        help="Test only public search and the sample at grantly.uz",
     )
     opts.add_argument(
         "--capture", action="store_true", help="Save screenshots from the local build"

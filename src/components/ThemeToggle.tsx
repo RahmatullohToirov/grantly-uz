@@ -9,6 +9,7 @@ const ThemeToggle = () => {
     <Button 
       variant="ghost" 
       size="icon" 
+      aria-label={theme === "light" ? "Use dark theme" : "Use light theme"}
       onClick={toggleTheme}
       className="h-8 w-8"
     >

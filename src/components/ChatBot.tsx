@@ -92,12 +92,12 @@ const ChatBot = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
       {/* Chat Toggle Button */}
       {!isOpen && (
         <Button
           onClick={() => setIsOpen(true)}
-          className="rounded-full w-16 h-16 bg-gradient-primary shadow-button hover:scale-105 transition-all"
+          aria-label="Open help" className="rounded-full w-12 h-12 p-0 shadow-md"
           size="lg"
         >
           <MessageCircle className="h-6 w-6" />
@@ -106,7 +106,7 @@ const ChatBot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="w-80 h-96 shadow-xl border-border bg-card">
+        <Card className="w-80 max-w-[calc(100vw-2rem)] h-96 max-h-[85dvh] shadow-xl border-border bg-card">
           <CardHeader className="bg-gradient-primary text-primary-foreground rounded-t-lg p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
@@ -116,7 +116,7 @@ const ChatBot = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setIsOpen(false)}
+                aria-label="Close help" onClick={() => setIsOpen(false)}
                 className="text-primary-foreground hover:bg-white/20"
               >
                 <X className="h-4 w-4" />

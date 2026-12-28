@@ -26,3 +26,6 @@ dist-ssr
 # Browser checks
 __pycache__/
 .venv/
+
+# First-party Fontshare web fonts
+/public/fonts/

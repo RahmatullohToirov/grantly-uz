@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, ListChecks } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { MatchSummary } from "./MatchSummary";
@@ -14,8 +14,12 @@ export default function SampleMatch() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" size="xl" className="gap-2">
-          <SlidersHorizontal className="h-4 w-4" /> Try a sample match
+        <Button variant="outline" className="sample-ticket" aria-label="Try a sample match">
+          <span className="ticket-symbol"><ListChecks /></span>
+          <span className="text-left"><strong className="block text-base">Try a sample match</strong>
+            <span className="text-sm text-muted-foreground">No account needed</span>
+          </span>
+          <ArrowUpRight className="ml-2" />
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[92dvh] max-w-[min(32rem,94vw)] overflow-y-auto rounded-2xl p-5 sm:p-6">

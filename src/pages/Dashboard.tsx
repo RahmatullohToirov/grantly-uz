@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import DashboardHeader from "@/components/DashboardHeader";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/AuthContext";
 import ChatBot from "@/components/ChatBot";
@@ -16,25 +14,10 @@ import { MatchBadge } from "@/components/MatchSummary";
 import { useToggleSaveScholarship, useScholarships, suggestions } from "@/hooks/useScholarships";
 import { useProfileCompleteness } from "@/hooks/useProfileCompleteness";
 import { useProfile } from "@/hooks/useProfile";
-import { ProfileCompletionBanner } from "@/components/ProfileCompletionBanner";
 import { DeadlineCalendar } from "@/components/DeadlineCalendar";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { 
-  BookmarkIcon, 
-  ClockIcon, 
-  CheckCircleIcon, 
-  XCircleIcon,
-  TrendingUpIcon,
-  CalendarIcon,
-  UsersIcon,
-  FileTextIcon,
-  GraduationCapIcon,
-  DollarSignIcon,
-  Loader2,
-  Mail,
-  X
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, FileText, GraduationCap, Loader2, Mail, Users, X } from "lucide-react";
 import { deadlineInfo } from "@/lib/scholarshipDeadline";
 
 const Dashboard = () => {
@@ -42,7 +25,7 @@ const Dashboard = () => {
   const { data: profile } = useProfile();
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
   const { data: trackedScholarships, isLoading: trackedLoading } = useTrackedScholarships();
-  const { data: listings = [], isLoading: recommendationsLoading } = useScholarships();
+  const { data: listings = [], isLoading: recommendationsLoading, isError: recommendationsError } = useScholarships();
   const recommendations = suggestions(listings);
   const toggleSave = useToggleSaveScholarship();
   const completeness = useProfileCompleteness();
@@ -77,34 +60,10 @@ const Dashboard = () => {
     }
   };
 
-  const getStatusColor = (status: string) => {
-    const statusLower = status.toLowerCase();
-    if (statusLower.includes('applied') || statusLower.includes('progress')) return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400';
-    if (statusLower.includes('accept')) return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400';
-    if (statusLower.includes('reject')) return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400';
-    return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400';
-  };
-
-  const getStatusIcon = (status: string) => {
-    const statusLower = status.toLowerCase();
-    if (statusLower.includes('applied') || statusLower.includes('progress')) return <ClockIcon className="h-4 w-4" />;
-    if (statusLower.includes('accept')) return <CheckCircleIcon className="h-4 w-4" />;
-    if (statusLower.includes('reject')) return <XCircleIcon className="h-4 w-4" />;
-    return <BookmarkIcon className="h-4 w-4" />;
-  };
-
-  const formatAmount = (amount: number | null) => {
-    if (!amount) return 'Varies';
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0
-    }).format(amount);
-  };
-
-  const handleSaveRecommendation = (scholarshipId: string) => {
-    toggleSave.mutate({ scholarshipId, isSaved: false });
-  };
+  const metrics = [
+    ["Saved", stats?.saved], ["In progress", stats?.inProgress],
+    ["Accepted", stats?.accepted], ["Decisions received", stats ? stats.accepted + stats.rejected : undefined],
+  ] as const;
 
   return (
     <div className="min-h-screen bg-background">
@@ -114,7 +73,7 @@ const Dashboard = () => {
       {!isEmailVerified && !bannerDismissed && (
         <div className="bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800">
           <div className="container mx-auto px-6 py-3">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-amber-100 dark:bg-amber-900/50 rounded-full">
                   <Mail className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -146,7 +105,7 @@ const Dashboard = () => {
                   size="sm"
                   variant="ghost"
                   className="text-amber-600 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/50 p-1 h-auto"
-                  onClick={() => setBannerDismissed(true)}
+                  aria-label="Dismiss verification notice" onClick={() => setBannerDismissed(true)}
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -156,289 +115,92 @@ const Dashboard = () => {
         </div>
       )}
       
-      <main className="container mx-auto px-6 py-8">
-        {/* Welcome Header */}
-        <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
-            Welcome back, {displayName} 👋
+      <main className="frame space-y-6 py-7 sm:py-10">
+        <div className="welcome">
+          <img src="/images/courtyard.jpg" alt="" />
+          <p className="kicker mb-3">Student dashboard</p>
+          <h1 className="max-w-[90%] break-words sm:max-w-[65%]">
+            {displayName === "Student" ? "Welcome back" : "Welcome back, " + displayName.trim().split(/\s+/)[0]}
           </h1>
-          <p className="text-muted-foreground">
-            Track your scholarship journey and discover new opportunities
-          </p>
+          <Button className="mt-6 rounded-full bg-white px-5 font-bold text-[#10372e] hover:bg-[#e4f3e8]" asChild>
+            <Link to="/scholarships">Find scholarships <ArrowRight /></Link>
+          </Button>
         </div>
-
-        {/* Profile Completion Banner */}
-        {!completeness.isComplete && (
-          <div className="mb-8">
-            <ProfileCompletionBanner variant="full" />
-          </div>
-        )}
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Saved</CardTitle>
-              <BookmarkIcon className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              {statsLoading ? (
-                <Skeleton className="h-8 w-12" />
-              ) : (
-                <>
-                  <div className="text-2xl font-bold">{stats?.saved || 0}</div>
-                  <p className="text-xs text-muted-foreground">
-                    Scholarships bookmarked
-                  </p>
-                </>
-              )}
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">In Progress</CardTitle>
-              <ClockIcon className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              {statsLoading ? (
-                <Skeleton className="h-8 w-12" />
-              ) : (
-                <>
-                  <div className="text-2xl font-bold">{stats?.inProgress || 0}</div>
-                  <p className="text-xs text-muted-foreground">
-                    Applications pending
-                  </p>
-                </>
-              )}
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Accepted</CardTitle>
-              <CheckCircleIcon className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              {statsLoading ? (
-                <Skeleton className="h-8 w-12" />
-              ) : (
-                <>
-                  <div className="text-2xl font-bold">{stats?.accepted || 0}</div>
-                  <p className="text-xs text-muted-foreground">
-                    Successful applications
-                  </p>
-                </>
-              )}
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
-              <TrendingUpIcon className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              {statsLoading ? (
-                <Skeleton className="h-8 w-12" />
-              ) : (
-                <>
-                  <div className="text-2xl font-bold">{stats?.successRate || 0}%</div>
-                  <p className="text-xs text-muted-foreground">
-                    {(stats?.successRate || 0) >= 50 ? 'Above average' : 'Keep applying!'}
-                  </p>
-                </>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Scholarship Tracker */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Scholarship Tracker</CardTitle>
-                <CardDescription>
-                  Manage your applications and track progress
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {trackedLoading ? (
-                  <div className="space-y-4">
-                    {[1, 2, 3].map(i => (
-                      <Skeleton key={i} className="h-20 w-full" />
-                    ))}
-                  </div>
-                ) : trackedScholarships && trackedScholarships.length > 0 ? (
-                  <div className="space-y-4">
-                    {trackedScholarships.map((scholarship) => (
-                      <div key={scholarship.id} className="flex items-center justify-between p-4 border rounded-lg">
-                        <div className="flex items-center space-x-4">
-                          <div className={`p-2 rounded-full ${getStatusColor(scholarship.status)}`}>
-                            {getStatusIcon(scholarship.status)}
-                          </div>
-                          <div>
-                            <h3 className="font-medium">{scholarship.title}</h3>
-                            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                              <CalendarIcon className="h-3 w-3" />
-                              <span>Due: {deadlineInfo(scholarship.deadline).date}</span>
-                              <DollarSignIcon className="h-3 w-3 ml-2" />
-                              <span>{formatAmount(scholarship.amount)}</span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Badge variant="outline" className="text-xs">{scholarship.status}</Badge>
-                          <Link to="/scholarships">
-                            <Button variant="outline" size="sm">
-                              View
-                            </Button>
-                          </Link>
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-4">
+          {metrics.map(([label, value]) => (
+            <div className="metric bg-card" key={label}>
+              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dd className="text-3xl font-bold tabular-nums">{statsLoading ? "…" : value ?? "—"}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="grid items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
+          <div className="min-w-0 space-y-6">
+            <section className="paper">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="paper-title">Scholarships to explore</h2>
+                <Link className="inline-flex items-center gap-1 text-sm font-bold text-primary" to="/scholarships?tab=suggested">View suggestions <ArrowRight size={15}/></Link>
+              </div>
+              <p className="mb-2 text-sm text-muted-foreground">Based on the criteria shared by scholarship providers.</p>
+              {recommendationsLoading ? <Skeleton className="mt-5 h-36" /> : recommendationsError ?
+                <p role="alert" className="py-4">Suggestions could not load. <Link className="underline" to="/scholarships">Open scholarships</Link></p> :
+                <ul className="divide-y">
+                  {recommendations.slice(0, 4).map(rec => (
+                    <li key={rec.id} className="flex items-start gap-3 py-5 last:pb-1">
+                      <div className="min-w-0 flex-1">
+                        <p className="mb-1 text-sm text-muted-foreground">{rec.source_name || rec.location || "Scholarship"}</p>
+                        <h3 className="break-words text-lg font-bold tracking-tight"><Link className="hover:underline" to={"/scholarships?award=" + encodeURIComponent(rec.id)}>{rec.title}</Link></h3>
+                        <div className="mt-2 flex flex-wrap items-center gap-3">
+                          <MatchBadge match={rec.match} />
+                          {rec.deadline && <span className="flex items-center gap-1.5 text-sm text-muted-foreground"><CalendarDays size={15}/>{deadlineInfo(rec.deadline).date}</span>}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <GraduationCapIcon className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                    <p>No applications yet</p>
-                    <Link to="/scholarships">
-                      <Button className="mt-4" variant="outline">
-                        Browse Scholarships
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-                <div className="mt-4">
-                  <Link to="/scholarships">
-                    <Button className="w-full">View All Applications</Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+                      <Button variant="outline" size="icon" className="shrink-0 rounded-full" aria-label={"Save " + rec.title}
+                        disabled={toggleSave.isPending} onClick={() => toggleSave.mutate({ scholarshipId: rec.id, isSaved: false })}><Bookmark /></Button>
+                    </li>
+                  ))}
+                  {!recommendations.length && <li className="pt-4 text-muted-foreground">No new suggestions. <Link className="text-primary underline" to="/scholarships?tab=universities">Explore university listings</Link></li>}
+                </ul>}
+            </section>
 
-            {/* Analytics */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Your Progress</CardTitle>
-                <CardDescription>
-                  Application statistics and yearly goals
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-sm mb-2">
-                    <span>Yearly Application Goal</span>
-                    <span>{(stats?.inProgress || 0) + (stats?.accepted || 0) + (stats?.rejected || 0)}/15 applications</span>
-                  </div>
-                  <Progress 
-                    value={Math.min(((stats?.inProgress || 0) + (stats?.accepted || 0) + (stats?.rejected || 0)) / 15 * 100, 100)} 
-                    className="h-2" 
-                  />
-                </div>
-                <div>
-                  <div className="flex justify-between text-sm mb-2">
-                    <span>Profile Completion</span>
-                    <span>{completeness.percentage}%</span>
-                  </div>
-                  <Progress value={completeness.percentage} className="h-2" />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Deadline Calendar */}
-            <DeadlineCalendar />
-            {/* Scholarships to explore */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Scholarships to explore</CardTitle>
-                <CardDescription>
-                  Unsaved opportunities, ordered by listed criteria
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {recommendationsLoading ? (
-                  <div className="space-y-3">
-                    {[1, 2].map(i => (
-                      <Skeleton key={i} className="h-20 w-full" />
-                    ))}
-                  </div>
-                ) : recommendations && recommendations.length > 0 ? (
-                  recommendations.slice(0, 3).map((rec) => (
-                    <div key={rec.id} className="border rounded-lg p-3">
-                      <h4 className="font-medium text-sm">{rec.title}</h4>
-                      <p className="text-xs text-muted-foreground line-clamp-2">
-                        {rec.description || rec.location || 'Scholarship opportunity'}
-                      </p>
-                      <div className="flex justify-between items-center mt-2">
-                        <MatchBadge match={rec.match} />
-                        <Button 
-                          size="sm" 
-                          variant="outline"
-                          onClick={() => handleSaveRecommendation(rec.id)}
-                          disabled={toggleSave.isPending}
-                        >
-                          {toggleSave.isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : 'Save'}
-                        </Button>
-                      </div>
+            <section className="paper">
+              <h2 className="paper-title">Recent applications</h2>
+              {trackedLoading ? <Skeleton className="mt-5 h-24" /> : trackedScholarships?.length ?
+                <ul className="mt-2 divide-y">{trackedScholarships.map(item => (
+                  <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
+                    <div className="min-w-0">
+                      <h3 className="break-words font-bold">{item.title}</h3>
+                      <p className="text-sm text-muted-foreground">{deadlineInfo(item.deadline).date}</p>
                     </div>
-                  ))
-                ) : (
-                  <div className="text-center py-4 text-muted-foreground text-sm">
-                    <p>No new suggestions right now. Browse all scholarships or update your profile.</p>
-                    <Link to="/profile">
-                      <Button variant="outline" size="sm" className="mt-2">
-                        Complete Profile
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-                <Link to="/scholarships">
-                  <Button variant="ghost" className="w-full text-sm">
-                    View All Recommendations
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Quick Actions */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <Link to="/profile">
-                  <Button variant="outline" className="w-full justify-start">
-                    <FileTextIcon className="mr-2 h-4 w-4" />
-                    Upload Documents
-                  </Button>
-                </Link>
-                <Link to="/mentor-matching">
-                  <Button variant="outline" className="w-full justify-start">
-                    <UsersIcon className="mr-2 h-4 w-4" />
-                    Book Mentorship
-                  </Button>
-                </Link>
-                <Link to="/scholarships">
-                  <Button variant="outline" className="w-full justify-start">
-                    <GraduationCapIcon className="mr-2 h-4 w-4" />
-                    Browse Scholarships
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
+                    <span className="rounded-lg bg-accent px-3 py-1.5 text-sm font-bold">{item.status}</span>
+                  </li>
+                ))}</ul> : <p className="mt-2 text-muted-foreground">Select Track on a scholarship to see your applications here.</p>}
+              <Link className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary" to="/resources?tool=tracker">Open application tracker <ArrowUpRight size={16} /></Link>
+            </section>
+          </div>
+          <div className="min-w-0 space-y-6">
+            <DeadlineCalendar />
+            <section className="paper">
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="paper-title">Your profile</h2><span className="font-bold text-primary">{completeness.percentage}%</span>
+              </div>
+              <Progress aria-label="Profile completeness" value={completeness.percentage} className="my-4 h-2" />
+              <p className="text-sm text-muted-foreground">
+                {completeness.isComplete ? "Keep your academic details up to date." : "Add your study details to compare more requirements."}
+              </p>
+              <Link to="/profile" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary">Edit profile <ArrowRight size={15} /></Link>
+            </section>
+            <nav aria-label="Shortcuts" className="paper grid gap-4 text-[15px] font-bold">
+              <Link to="/scholarships?tab=saved" className="flex items-center gap-3"><Bookmark size={18}/>Saved scholarships</Link>
+              <Link to="/scholarships?tab=universities" className="flex items-center gap-3"><GraduationCap size={18}/>University listings</Link>
+              <Link to="/profile" className="flex items-center gap-3"><FileText size={18}/>Profile and documents</Link>
+              <Link to="/mentor-matching" className="flex items-center gap-3"><Users size={18}/>Find a mentor</Link>
+            </nav>
           </div>
         </div>
       </main>
       <ChatBot />
     </div>
   );
-};
-
+}
 export default Dashboard;

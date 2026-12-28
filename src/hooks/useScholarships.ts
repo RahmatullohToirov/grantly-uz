@@ -146,6 +146,7 @@ export const useAddApplication = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['scholarships'] });
       queryClient.invalidateQueries({ queryKey: ['tracked-scholarships'] });
+      queryClient.invalidateQueries({ queryKey: ['user-applications'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
       
       toast({

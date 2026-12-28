@@ -156,7 +156,7 @@ const Profile = () => {
       income_level: formData.income_level || null,
       financial_need: formData.financial_need,
     };
-    await updateProfile.mutateAsync(dataToSave as any);
+    await updateProfile.mutateAsync(dataToSave);
   };
 
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -176,8 +176,8 @@ const Profile = () => {
       });
       if (error) throw error;
       toast.success('Verification email sent! Check your inbox.');
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to send verification email');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to send verification email');
     } finally {
       setSendingVerification(false);
     }
@@ -203,36 +203,36 @@ const Profile = () => {
       <main className="container mx-auto px-6 py-8">
         {/* Header with completion banner */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">
-            Profile Settings
+          <h1 className="route-title mb-3">
+            Your profile
           </h1>
           <p className="text-muted-foreground mb-4">
-            Complete your profile to get personalized scholarship matches
+            Choose which information to share for scholarship comparisons.
           </p>
           
           {/* Profile Completion Card */}
-          <Card className={completeness.isComplete ? "border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950/30" : "border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30"}>
+          <Card className="rounded-2xl border bg-card shadow-none">
             <CardContent className="pt-6">
               <div className="flex items-center gap-4 mb-4">
                 {completeness.isComplete ? (
                   <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
                 ) : (
-                  <AlertCircle className="h-8 w-8 text-amber-600 dark:text-amber-400" />
+                  <AlertCircle className="h-6 w-6 text-primary" />
                 )}
                 <div className="flex-1">
                   <h3 className="font-semibold">
-                    {completeness.isComplete ? "Profile Complete!" : "Complete Your Profile"}
+                    {completeness.isComplete ? "Profile Complete!" : "Profile progress"}
                   </h3>
                   <p className="text-sm text-muted-foreground">
                     {completeness.isComplete 
-                      ? "You're getting the most accurate scholarship matches" 
-                      : "Add your details to unlock better scholarship recommendations"}
+                      ? "Your profile is ready for comparisons."
+                      : "Missing details are marked for review."}
                   </p>
                 </div>
                 <div className="text-2xl font-bold">{completeness.percentage}%</div>
               </div>
               <Progress value={completeness.percentage} className="h-3" />
-              <div className="grid grid-cols-4 gap-2 mt-4 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 text-sm">
                 <div className="text-center">
                   <div className="font-medium">Personal</div>
                   <div className="text-muted-foreground">{completeness.categoryProgress.personal}%</div>
@@ -255,7 +255,7 @@ const Profile = () => {
         </div>
 
         <Tabs defaultValue="personal" className="space-y-6">
-          <TabsList className="grid grid-cols-5 w-full max-w-2xl">
+          <TabsList className="grid h-auto grid-cols-2 sm:grid-cols-3 md:grid-cols-5 w-full max-w-2xl">
             <TabsTrigger value="personal">Personal</TabsTrigger>
             <TabsTrigger value="demographics">Demographics</TabsTrigger>
             <TabsTrigger value="academic">Academic</TabsTrigger>

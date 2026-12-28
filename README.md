@@ -1,10 +1,38 @@
 # Grantly
 
-[Open Grantly](https://grantly.uz/) · [Matching rules](src/lib/scholarshipMatch.ts) · [Browser tests](tests/browser.py) · [Latest build](https://github.com/RahmatullohToirov/grantly-uz/actions/workflows/deploy.yml)
+[Open Grantly](https://grantly.uz/) · [University directory](https://grantly.uz/#directory) · [Matching rules](src/lib/scholarshipMatch.ts) · [Browser tests](tests/browser.py) · [Latest build](https://github.com/RahmatullohToirov/grantly-uz/actions/workflows/deploy.yml)
 
 Grantly helps students compare scholarship requirements with their profiles, save opportunities and keep track of application deadlines. Each comparison shows which requirements matched, which need clarification and where the profile may fall short.
 
 [![Grantly home page with a sample match available without signing in](docs/home.png)](https://grantly.uz/)
+
+## University directory
+
+Search by subject, university or country without creating an account. Select **With deadlines** to order scholarships by their closing date. **Add to calendar** downloads an all-day event with the official link. The exact closing time is set by the provider.
+
+![Public directory with university filters, bookmarks and calendar downloads](docs/directory.png)
+
+| Source | Selected pages | Information shown |
+| --- | --- | --- |
+| University of Southampton | [Postgraduate](https://www.southampton.ac.uk/study/fees-funding/postgraduate/scholarships) and [undergraduate](https://www.southampton.ac.uk/study/fees-funding/undergraduate/scholarships) | Study level and listed applicant group |
+| University of Queensland | [First](https://scholarships.uq.edu.au/scholarships) and [second](https://scholarships.uq.edu.au/scholarships?page=1) results pages | Listings marked open, study area, focus and award value where published |
+| Swansea University | [Research scholarships](https://www.swansea.ac.uk/postgraduate/scholarships/research/) | Research subject, applicant group and closing date |
+
+The directory is a selected index. An award may apply to a future intake or have already closed. Check each university's page for availability and eligibility.
+
+### Scheduled refresh
+
+[GitHub Actions](.github/workflows/deploy.yml) schedules a daily check at **02:17 UTC** (07:17 in Tashkent). Pushes to main and manual runs also refresh the data. The [importer](scripts/universities.mjs) reads five configured pages, keeps only approved university links, combines duplicates and publishes a [JSON snapshot](https://grantly.uz/university-listings.json) with the tested build. The job needs no student credentials or paid scraping services. It makes no automated Git commits.
+
+If one provider fails or returns an unrecognized page, the importer keeps that provider's last good snapshot with its original timestamp. The checked-in data is the fallback if the deployed snapshot is unavailable. Exact past dates disappear from results. Entries with missing dates link back to the provider. Each open tab checks for a fresh snapshot hourly.
+
+Bookmarks for public listings stay in local browser storage. The **Universities** tab in the signed-in workspace displays that same directory. Account saves, application tracking and profile comparisons use the separate Supabase catalog.
+
+## Student dashboard
+
+The dashboard links upcoming deadlines to the relevant scholarship or application tracker. Students can open suggested awards, check profile completeness and review recent applications. This screenshot uses a fictional student and fictional awards.
+
+![Student dashboard with suggestions, deadlines and application counts](docs/dashboard.png)
 
 ## Try a comparison
 
@@ -41,6 +69,10 @@ The **Suggested** tab shows up to five unsaved, untracked opportunities with no 
 
 ```mermaid
 flowchart LR
+  Providers[University pages] --> Refresh[Scheduled importer]
+  Refresh --> Snapshot[Public JSON snapshot]
+  Snapshot --> Directory[Public search and Universities tab]
+  Directory --> Device[Browser bookmarks and calendar files]
   Demo[Public sample] --> Rules
   Auth[Supabase Auth] --> Queries[TanStack Query]
   DB[(Profiles and scholarships)] --> Queries
@@ -70,11 +102,16 @@ Use Node.js 24 and npm. The public example and automated checks need no student 
 
 ```sh
 npm ci
+bash scripts/fonts.sh
 npm test
 npm run typecheck
 npm run build
 npm run dev
 ```
+
+The font script requires curl and unzip. It fetches Gambetta and Satoshi from [Fontshare](https://www.fontshare.com/) for first-party use. The downloaded web fonts and their license files are excluded from Git. The app falls back to system fonts if you skip this step.
+
+The bundled directory works offline. To replace your local snapshot from the configured university pages, run `node scripts/universities.mjs`. Review the changed JSON before committing it.
 
 The development server defaults to [localhost:8080](http://localhost:8080). The [Supabase client](src/integrations/supabase/client.ts) points to the hosted project. For independent development with real writes, configure a separate Supabase project and update the client and public project settings together. The [migrations](supabase/migrations) assume an existing schema. Keep privileged keys out of browser code.
 
@@ -92,11 +129,12 @@ python tests/browser.py
 
 | Check | Coverage |
 | --- | --- |
+| [Directory importer](tests/universities.test.mjs) | Source restrictions, date parsing, duplicate awards and recovery from provider failure |
 | [Matching](tests/match.test.mjs) | Boundary grades, missing profiles, age limits, ambiguous fields, degree names and ranking order |
 | [Dates](tests/deadline.test.mjs) | Leap day, same-day deadlines, missing dates and the 30-day boundary |
-| [Browser](tests/browser.py) | Public example at five viewport widths from 320 to 1360 pixels, plus search, saved items, filters, pre-application review and dashboard at three widths |
+| [Browser](tests/browser.py) | Public example at five viewport widths from 320 to 1360 pixels. Directory search, bookmarks, auth dialogs, dark mode, filtering, saved items, dashboard, profile and tracker at three widths |
 
-Use `python tests/browser.py --capture` to regenerate the screenshots. Use `python tests/browser.py --live` to check only the public example on grantly.uz. The [GitHub Actions workflow](.github/workflows/deploy.yml) runs the unit, type, build and offline browser checks before publishing the built site from `main`.
+Use `python tests/browser.py --capture` to regenerate the screenshots. Use `python tests/browser.py --live` to check signed-out search, local bookmarks and the public example on grantly.uz. The [GitHub Actions workflow](.github/workflows/deploy.yml) runs the unit, type, build and offline browser checks before publishing the built site from `main`.
 
 ## Limits and next steps
 

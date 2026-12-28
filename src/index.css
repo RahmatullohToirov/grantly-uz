@@ -2,132 +2,170 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 220 25% 15%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 220 25% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 15%;
-
-    /* Grantly Brand Colors */
-    --primary: 217 91% 39%; /* Professional Blue */
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 217 91% 60%;
-    --primary-lighter: 217 91% 85%;
-
-    --secondary: 160 84% 39%; /* Opportunity Green */
-    --secondary-foreground: 0 0% 100%;
-    --secondary-light: 160 84% 60%;
-    --secondary-lighter: 160 84% 85%;
-
-    --muted: 220 15% 96%;
-    --muted-foreground: 220 15% 45%;
-
-    --accent: 217 50% 95%;
-    --accent-foreground: 220 25% 15%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 90%;
-    --input: 220 15% 94%;
-    --ring: 217 91% 39%;
-
-    /* Design System */
-    --radius: 0.75rem;
-    
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-lighter) / 0.1), hsl(var(--secondary-lighter) / 0.1));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 15% 98%));
-    
-    /* Shadows */
-    --shadow-soft: 0 4px 24px -6px hsl(var(--primary) / 0.1);
-    --shadow-card: 0 8px 32px -8px hsl(var(--primary) / 0.12);
-    --shadow-button: 0 4px 16px -4px hsl(var(--primary) / 0.3);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 220 25% 8%;
-    --foreground: 0 0% 95%;
-
-    --card: 220 25% 10%;
-    --card-foreground: 0 0% 95%;
-
-    --popover: 220 25% 10%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 217 91% 65%;
-    --primary-foreground: 220 25% 8%;
-    --primary-light: 217 91% 75%;
-    --primary-lighter: 217 91% 25%;
-
-    --secondary: 160 84% 55%;
-    --secondary-foreground: 220 25% 8%;
-    --secondary-light: 160 84% 70%;
-    --secondary-lighter: 160 84% 25%;
-
-    --muted: 220 15% 15%;
-    --muted-foreground: 220 15% 65%;
-
-    --accent: 220 15% 15%;
-    --accent-foreground: 0 0% 95%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 95%;
-
-    --border: 220 15% 18%;
-    --input: 220 15% 15%;
-    --ring: 217 91% 65%;
-    
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-lighter) / 0.2), hsl(var(--secondary-lighter) / 0.2));
-    --gradient-card: linear-gradient(145deg, hsl(220 15% 12%), hsl(220 15% 8%));
-    
-    --shadow-soft: 0 4px 24px -6px hsl(0 0% 0% / 0.3);
-    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.4);
-    --shadow-button: 0 4px 16px -4px hsl(var(--primary) / 0.4);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+@font-face {
+  font-family: Satoshi;
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gambetta;
+  src: url('/fonts/Gambetta-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gambetta;
+  src: url('/fonts/Gambetta-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  :root {
+    --background: 45 30% 98%;
+    --foreground: 163 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: 165 62% 20%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 158 42% 35%;
+    --primary-lighter: 157 25% 86%;
+    --secondary: 161 44% 28%;
+    --secondary-foreground: var(--primary-foreground);
+    --secondary-light: 164 33% 42%;
+    --secondary-lighter: 164 35% 82%;
+    --muted: 120 12% 94%;
+    --muted-foreground: 161 10% 34%;
+    --accent: 150 23% 92%;
+    --accent-foreground: var(--foreground);
+    --destructive: 0 66% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 144 12% 86%;
+    --input: 149 12% 77%;
+    --ring: var(--primary);
+    --radius: .875rem;
+    --gradient-primary: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-hero: linear-gradient(125deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)), hsl(var(--background)));
+    --shadow-soft: 0 4px 24px -8px rgb(10 40 24 / .09);
+    --shadow-card: 0 8px 32px -12px rgb(10 40 24 / .14);
+    --shadow-button: 0 3px 10px -5px rgb(10 40 24 / .14);
+    --sidebar-background: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --serif: Gambetta, Georgia, 'Times New Roman', serif;
   }
-
-  body {
-    @apply bg-background text-foreground;
+  .dark {
+    color-scheme: dark;
+    --background: 166 22% 8%;
+    --foreground: 44 28% 94%;
+    --card: 164 19% 12%;
+    --primary: 151 48% 74%;
+    --primary-foreground: 164 50% 10%;
+    --primary-light: 154 44% 84%;
+    --primary-lighter: 155 20% 24%;
+    --secondary: 155 39% 68%;
+    --secondary-light: 165 27% 71%;
+    --secondary-lighter: 164 26% 22%;
+    --muted: 163 14% 17%;
+    --muted-foreground: 144 9% 73%;
+    --accent: 161 23% 20%;
+    --destructive: 0 61% 49%;
+    --border: 160 12% 23%;
+    --input: 158 10% 33%;
   }
+  * { @apply border-border; }
+  html { scroll-padding-top: 90px; }
+  body { @apply bg-background text-foreground; font-weight: 500; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+  a, button, select { -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { text-wrap: pretty; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  button, input, select { font-family: inherit; }
+}
+@layer components {
+  .frame { width: min(1200px, 90%); margin-inline: auto; }
+  .site-header { @apply sticky inset-x-0 top-0 z-50 border-b bg-background/95 backdrop-blur-md; }
+  .site-nav { @apply hidden items-center gap-8 text-[15px] font-bold lg:flex; }
+  .site-nav a:hover { @apply text-primary underline decoration-1 underline-offset-[6px]; }
+  .kicker { @apply inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[.14em] text-primary; }
+  .kicker::before { content: ''; width: 26px; height: 2px; background: #bc8636; }
+  .display, .section-title, main > div > h1, main > section h1, main > h1 {
+    font-family: var(--serif); font-weight: 500; letter-spacing: -.042em; line-height: 1.08;
+  }
+  .section-title { font-size: clamp(2rem, 3.4vw, 3rem); }
+  .intro { display: grid; grid-template-columns: 1.02fr 1fr; gap: 6%; align-items: center; padding-block: clamp(3rem, 5vw, 5rem); }
+  .intro .display { font-size: clamp(3.5rem, 5.55vw, 4.7rem); line-height: 1.03; margin-block: 1.35rem; }
+  .intro .display em { @apply text-primary; }
+  .hero-copy { @apply text-lg leading-relaxed text-muted-foreground; max-width: 460px; }
+  .hero-search { @apply mt-8 flex items-center gap-3 rounded-full border border-input bg-card p-1.5 pl-5 focus-within:ring-2 focus-within:ring-ring; max-width: 500px; box-shadow: var(--shadow-soft); }
+  .hero-search input { @apply min-w-0 flex-1 bg-transparent font-medium placeholder:text-muted-foreground; outline: 0; }
+  .hero-photo { position: relative; aspect-ratio: 1.16; margin-left: 1rem; }
+  .hero-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 42%; border-radius: 8rem 1.75rem 1.75rem 1.75rem; }
+  .rays { position: absolute; z-index: -1; top: -7%; right: -6%; width: 40%; aspect-ratio: 1; border-radius: 50%;
+    background: repeating-conic-gradient(from 1deg, #bc8636 0 0.9deg, transparent 1deg 5deg);
+    mask-image: radial-gradient(circle closest-side, transparent 63%, black 64%); }
+  .hero-photo .sample-ticket {
+    @apply absolute bottom-8 -left-11 flex h-auto items-center gap-3 rounded-2xl border-0 bg-card p-4 text-foreground shadow-lg hover:bg-card;
+  }
+  .ticket-symbol { @apply grid h-11 w-11 place-items-center rounded-full bg-accent text-primary; }
+  .hero-photo .ticket-symbol svg { width: 22px; height: 22px; }
+  .hero-photo .sample-ticket:hover { transform: translateY(-3px); }
+  .directory { @apply border-y bg-muted/60 py-14; }
+  .directory-card { @apply flex min-w-0 flex-col rounded-2xl border bg-card p-5 transition-shadow hover:shadow-card sm:p-6; }
+  .institution { @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sm font-extrabold tracking-tight; }
+  .institution.soton { background: #e0ebe6; color: #175345; }
+  .institution.uq { background: #ebe6f4; color: #54427b; }
+  .institution.swan { background: #f7ead5; color: #795532; }
+  .field { @apply h-11 min-w-0 rounded-xl border border-input bg-card px-3 text-[15px] text-foreground; }
+  .paper { @apply min-w-0 rounded-2xl border bg-card p-5 sm:p-6; }
+  .paper-title { @apply text-xl font-bold tracking-tight; }
+  .metric { @apply flex min-w-0 flex-col justify-center gap-2 border-border px-4 py-5 sm:px-6; }
+  .route-title { @apply text-4xl md:text-5xl; }
+  .welcome { @apply relative isolate overflow-hidden rounded-3xl bg-[#10372e] px-6 py-9 text-white sm:p-10; }
+  .welcome img { @apply absolute inset-y-0 right-0 -z-10 h-full w-[62%] object-cover opacity-90; mask-image: linear-gradient(to right, transparent, black 48%); }
+  .welcome .kicker { color: #f4ddb0; }
+  .welcome .kicker::before { background: #edbe73; }
+  .welcome h1 { @apply display text-4xl sm:text-5xl; }
+  .nav-tabs { @apply flex flex-wrap items-center gap-1.5 rounded-xl border bg-card p-1.5; }
+  .nav-tabs button { @apply h-10 flex-1 rounded-lg px-3 text-sm font-bold tracking-normal text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground; }
+  @media (max-width: 1023px) {
+    .site-nav.expanded { @apply absolute inset-x-0 top-full flex flex-col items-stretch gap-4 border-y bg-card p-6 shadow-md; }
+    .intro { grid-template-columns: 1.05fr 1fr; gap: 4%; }
+    .intro .display { font-size: 5.5vw; }
+    .hero-photo { aspect-ratio: .9; }
+    .hero-photo .sample-ticket { left: -1.5rem; bottom: 1.25rem; }
+  }
+  @media (max-width: 800px) {
+    .intro { grid-template-columns: minmax(0,1fr); gap: 2rem; padding-block: 2.25rem 3rem; }
+    .intro .display { font-size: clamp(2.48rem, 10.25vw, 4.5rem); margin-block: 1rem; }
+    .hero-copy { @apply text-base; }
+    .hero-search { @apply mt-6 gap-2 pl-4; }
+    .hero-photo { margin-left: 0; aspect-ratio: 1.5; }
+    .hero-photo > img { border-radius: 4rem 1.25rem 1.25rem 1.25rem; }
+    .hero-photo .sample-ticket { left: .9rem; bottom: -.85rem; padding: .7rem .9rem; }
+    .rays { right: -4%; }
+    .welcome img { width: 100%; opacity: .24; mask-image: none; }
+    .directory { @apply py-9; }
+    .nav-tabs button { flex-basis: 40%; }
+  }
+}
+@media (max-width: 374px) {
+  .intro .display { font-size: 10.9vw; }
+  .hero-photo .sample-ticket { gap: .45rem; padding: .6rem; left: .5rem; }
+  .hero-photo .ticket-symbol { height: 35px; width: 35px; }
+  .hero-photo .sample-ticket strong { font-size: .9rem; }
+  .hero-photo .sample-ticket > svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

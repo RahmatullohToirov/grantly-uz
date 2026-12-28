@@ -2,233 +2,39 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import SignUpModal from "@/components/auth/SignUpModal";
-import { 
-  Search, 
-  Target, 
-  BarChart3, 
-  Users, 
-  Calendar, 
-  FileText, 
-  Bell, 
-  Globe,
-  Award,
-  BookOpen
-} from "lucide-react";
+import { Bookmark, Calendar, FileText, ListChecks, Search, Columns2 } from "lucide-react";
 
-const Features = () => {
-  const coreFeatures = [
-    {
-      icon: Search,
-      title: "Scholarship matching",
-      description: "Compare listed requirements with your profile and filter by the results.",
-      badge: "Core Feature"
-    },
-    {
-      icon: BarChart3,
-      title: "Application Tracking Dashboard",
-      description: "Visual dashboard to track all your applications from 'To Apply' to 'Accepted' with progress insights.",
-      badge: "Most Popular"
-    },
-    {
-      icon: Target,
-      title: "Match explanations",
-      description: "Review individual criteria and missing information before you apply. The provider makes the final decision.",
-      badge: "Profile"
-    },
-    {
-      icon: Users,
-      title: "Grantly Scholar Community",
-      description: "Connect with mentors, alumni, and fellow students who've successfully secured scholarships.",
-      badge: "Community"
-    }
-  ];
+const features = [
+  [Search, "Search university listings", "Explore funding by keyword, institution or deadline. Follow the university link to confirm each award."],
+  [Bookmark, "Keep a shortlist", "Bookmark public listings in this browser. Save scholarships from your account catalog to your dashboard."],
+  [ListChecks, "Check your profile", "Compare the criteria on an award with your education, field of study and GPA. Review missing details and possible conflicts."],
+  [Calendar, "Plan around deadlines", "Download calendar events where universities list an exact date. See saved and tracked deadlines in your account."],
+  [Columns2, "Compare options", "Use the comparison tool to check up to four scholarships side by side, including amounts, dates and listed criteria."],
+  [FileText, "Organize applications", "Review recent applications, update your academic profile and find your supporting documents in one workspace."],
+] as const;
 
-  const additionalFeatures = [
-    {
-      icon: Calendar,
-      title: "Smart Deadline Management",
-      description: "Never miss another deadline with intelligent reminders and calendar integration."
-    },
-    {
-      icon: FileText,
-      title: "Document Organization",
-      description: "Store and organize all your application documents in one secure place."
-    },
-    {
-      icon: Bell,
-      title: "Real-time Notifications",
-      description: "Get instant updates when new opportunities match your profile."
-    },
-    {
-      icon: Globe,
-      title: "Global Opportunities",
-      description: "Discover scholarships from universities and organizations worldwide."
-    }
-  ];
-
-  const comingSoon = [
-    {
-      icon: BookOpen,
-      title: "Video Learning Courses",
-      description: "Master scholarship applications with expert-led video tutorials and workshops."
-    },
-    {
-      icon: Award,
-      title: "Mentor Matching",
-      description: "Get paired with successful alumni who can guide your scholarship journey."
-    }
-  ];
-
+export default function Features() {
   return (
-    <div className="min-h-screen bg-background">
+    <>
       <Header />
-      <main>
-        {/* Hero Section */}
-        <section className="py-20 bg-gradient-primary relative overflow-hidden">
-          <div className="absolute inset-0 bg-secondary/10"></div>
-          <div className="container mx-auto px-6 text-center relative z-10">
-            <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in">
-              Powerful Features
-            </h1>
-            <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto mb-8 animate-slide-up">
-              Discover the tools that make Grantly the ultimate platform for managing your scholarship journey and achieving your dreams.
-            </p>
-          </div>
+      <main className="frame py-12 md:py-20">
+        <p className="kicker mb-4">Grantly tools</p>
+        <h1 className="display max-w-3xl text-5xl md:text-6xl">Find funding and keep your <em className="text-primary">applications in order.</em></h1>
+        <section className="my-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(([Icon, title, description]) => <article key={title} className="paper">
+            <Icon size={23} className="mb-6 text-primary" />
+            <h2 className="paper-title">{title}</h2>
+            <p className="mt-2 leading-relaxed text-muted-foreground">{description}</p>
+          </article>)}
         </section>
-
-        {/* Core Features */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Core Features
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                The essential tools that make Grantly the ultimate scholarship tracking platform.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {coreFeatures.map((feature, index) => (
-                <Card key={index} className="bg-card border-border hover:shadow-card transition-all duration-300 hover:-translate-y-1">
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-4">
-                      <feature.icon className="h-12 w-12 text-primary" />
-                      <Badge variant={
-                        feature.badge === 'Core Feature' ? 'default' :
-                        feature.badge === 'Most Popular' ? 'secondary' :
-                        feature.badge === 'Pro Feature' ? 'outline' : 'secondary'
-                      }>
-                        {feature.badge}
-                      </Badge>
-                    </div>
-                    <CardTitle className="text-xl text-card-foreground">
-                      {feature.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Additional Features */}
-        <section className="py-20 bg-muted/30">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Complete Toolkit
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Additional features that make your scholarship journey smooth and organized.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {additionalFeatures.map((feature, index) => (
-                <Card key={index} className="bg-card border-border hover:shadow-soft transition-all duration-300">
-                  <CardContent className="p-6">
-                    <feature.icon className="h-8 w-8 text-primary mb-4" />
-                    <h3 className="text-lg font-semibold text-card-foreground mb-3">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Coming Soon */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Coming Soon
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Exciting new features we're building to make your experience even better.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {comingSoon.map((feature, index) => (
-                <Card key={index} className="bg-gradient-card border-border relative overflow-hidden">
-                  <div className="absolute top-4 right-4">
-                    <Badge variant="secondary">Coming Soon</Badge>
-                  </div>
-                  <CardContent className="p-6">
-                    <feature.icon className="h-10 w-10 text-primary mb-4" />
-                    <h3 className="text-xl font-semibold text-card-foreground mb-3">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-20 bg-primary">
-          <div className="container mx-auto px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-6">
-              Ready to Experience These Features?
-            </h2>
-            <p className="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-              Start your free trial today and see how Grantly can transform your scholarship journey.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <SignUpModal>
-                <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
-                  Start Free Trial
-                </Button>
-              </SignUpModal>
-              <Button size="lg" variant="secondary" onClick={() => window.location.href = '/pricing'}>
-                View Pricing
-              </Button>
-            </div>
-          </div>
-        </section>
+        <div className="flex flex-wrap items-center gap-3">
+          <SignUpModal><Button className="rounded-full px-6">Create a free account</Button></SignUpModal>
+          <Button asChild variant="outline" className="rounded-full px-6"><a href="/#directory">Browse without signing in</a></Button>
+        </div>
       </main>
       <Footer />
       <ChatBot />
-    </div>
+    </>
   );
-};
-
-export default Features;
+}

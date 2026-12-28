@@ -204,16 +204,16 @@ const SignUpModal = ({ children }: SignUpModalProps) => {
         <DialogTrigger asChild>
           {children}
         </DialogTrigger>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="max-h-[94dvh] w-[94vw] overflow-y-auto rounded-2xl bg-card p-5 sm:max-w-md sm:p-7">
           <DialogHeader className="text-center">
-            <DialogTitle className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              Create Your Account
+            <DialogTitle className="display text-3xl text-foreground">
+              Create your account
             </DialogTitle>
-            <p className="text-muted-foreground">Join thousands of students finding scholarships</p>
+            <p className="text-muted-foreground">Save scholarships and track your applications.</p>
           </DialogHeader>
           
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 min-[410px]:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="firstName">First Name</Label>
                 <div className="relative">
@@ -284,6 +284,7 @@ const SignUpModal = ({ children }: SignUpModalProps) => {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
                   disabled={loading}

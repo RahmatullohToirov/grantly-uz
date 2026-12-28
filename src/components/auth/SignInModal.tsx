@@ -160,10 +160,10 @@ const SignInModal = ({ children }: SignInModalProps) => {
         <DialogTrigger asChild>
           {children}
         </DialogTrigger>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="max-h-[94dvh] w-[94vw] overflow-y-auto rounded-2xl bg-card p-5 sm:max-w-md sm:p-7">
           <DialogHeader className="text-center">
-            <DialogTitle className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              Welcome Back
+            <DialogTitle className="display text-3xl text-foreground">
+              Welcome back
             </DialogTitle>
             <p className="text-muted-foreground">Sign in to your Grantly account</p>
           </DialogHeader>
@@ -201,6 +201,7 @@ const SignInModal = ({ children }: SignInModalProps) => {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
                   disabled={loading}

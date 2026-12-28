@@ -8,23 +8,24 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Features from "./pages/Features";
-import Resources from "./pages/Resources";
-import Community from "./pages/Community";
-import Contact from "./pages/Contact";
-import Dashboard from "./pages/Dashboard";
-import Scholarships from "./pages/Scholarships";
-import Profile from "./pages/Profile";
-import Pricing from "./pages/Pricing";
-import VideoLearning from "./pages/VideoLearning";
-import MentorMatching from "./pages/MentorMatching";
-import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import AuthCallback from "./pages/AuthCallback";
 import ResetPassword from "./pages/ResetPassword";
 import ScrollToTop from "./components/ScrollToTop";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
+
+const About = lazy(() => import("./pages/About"));
+const Features = lazy(() => import("./pages/Features"));
+const Resources = lazy(() => import("./pages/Resources"));
+const Community = lazy(() => import("./pages/Community"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Scholarships = lazy(() => import("./pages/Scholarships"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const VideoLearning = lazy(() => import("./pages/VideoLearning"));
+const MentorMatching = lazy(() => import("./pages/MentorMatching"));
+const Admin = lazy(() => import("./pages/Admin"));
 
 const queryClient = new QueryClient();
 
@@ -73,8 +74,9 @@ const SPARedirectHandler = () => {
   return null;
 };
 
-export default () => (
-  <QueryClientProvider client={queryClient}>
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <LanguageProvider>
         <TooltipProvider>
@@ -85,6 +87,7 @@ export default () => (
             <BrowserRouter>
               <SPARedirectHandler />
               <ScrollToTop />
+              <Suspense fallback={<div className="frame py-16" role="status">Loading page…</div>}>
               <Routes>
                 {/* Public routes */}
                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
@@ -112,10 +115,12 @@ export default () => (
                 {/* Catch-all route */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              </Suspense>
             </BrowserRouter>
           </AuthProvider>
         </TooltipProvider>
       </LanguageProvider>
     </ThemeProvider>
-  </QueryClientProvider>
-);
+    </QueryClientProvider>
+  );
+}

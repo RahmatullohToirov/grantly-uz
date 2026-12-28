@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # 07:17 in Tashkent. GitHub may queue the run during busy periods.
+    - cron: '17 2 * * *'
 
 permissions:
   contents: read
@@ -31,6 +34,11 @@ jobs:
       - run: npm ci --no-fund --no-audit
       - run: npm test
       - run: npm run typecheck
+      - name: Prepare Fontshare web fonts
+        run: bash scripts/fonts.sh
+      - name: Refresh official university directories
+        if: github.event_name != 'pull_request'
+        run: node scripts/universities.mjs --deployed
       - run: npm run build
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
