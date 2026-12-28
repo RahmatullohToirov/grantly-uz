@@ -52,10 +52,15 @@ test("combine duplicate awards across study levels without inventing new require
   assert.equal(batch.awards[0].subject, "Undergraduate and postgraduate");
 });
 
-test("an empty page keeps the last good batch and its time, a recovery replaces it", () => {
+test("an empty page keeps the last good batch and its time, a recovery replaces it", t => {
+  // Capture the expected annotation so the simulated outage never flags a production run.
+  const warning = t.mock.method(console, "warn", () => {});
   const old = baseline.swan;
   assert.equal(refresh("swan", () => "<p>Maintenance</p>", old, "2030-01-01"), old);
+  assert.equal(warning.mock.callCount(), 1);
+  assert.match(warning.mock.calls[0].arguments[0], /swan refresh failed/);
   const updated = refresh("swan", () => swan("1 July 2030"), old, "2030-01-02");
+  assert.equal(warning.mock.callCount(), 1);
   assert.equal(updated.checked, "2030-01-02");
   assert.equal(updated.awards[0].deadline, "2030-07-01");
 });
